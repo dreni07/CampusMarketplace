@@ -20,3 +20,34 @@
     transition: none !important;
   }
 }
+
+@keyframes badge-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--ring), 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--ring), 0 0 24px 4px var(--ring);
+  }
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes chip-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
