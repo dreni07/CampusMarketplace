@@ -67,6 +67,58 @@
   </header>
 
   <main id="top">
+    <section class="hero sec" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="hero-badge hide-mobile">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          For students, by students · free to post
+        </p>
+
+        <h1 id="hero-title">Find what you need for the semester, from students on your campus.</h1>
+
+        <p class="lead hero-lead hide-mobile">Textbooks, lecture notes, calculators, laptops, lamps and bikes — bought, sold and swapped between students. No shipping, no fees, just meet up on campus.</p>
+        <p class="lead hero-lead show-mobile">Bought, sold and swapped between students. No shipping, no fees — just meet up on campus.</p>
+
+        <form class="hero-search hide-mobile" action="#browse" method="get" role="search">
+          <label class="sr" for="hero-q">Search listings</label>
+          <i class="icon-search hero-search-icon" aria-hidden="true"></i>
+          <input id="hero-q" name="q" type="search" placeholder='Try "TI-84", "mini fridge" or "Calculus notes"' autocomplete="off">
+          <button class="btn btn-p hero-search-submit" type="submit">
+            <i class="icon-search" aria-hidden="true"></i>
+            Search
+          </button>
+        </form>
+
+        <button class="btn btn-p hero-search-mobile show-mobile" type="button">
+          <i class="icon-search" aria-hidden="true"></i>
+          Search
+        </button>
+
+        <div class="hero-chips-viewport">
+          <div class="hero-chips-track">
+            <ul class="hero-chips">
+              <li><a class="hero-chip" href="#browse"><i class="icon-book-text" aria-hidden="true"></i>Textbooks</a></li>
+              <li><a class="hero-chip" href="#browse"><i class="icon-file-text" aria-hidden="true"></i>Lecture notes</a></li>
+              <li><a class="hero-chip" href="#browse"><i class="icon-calculator" aria-hidden="true"></i>Calculators</a></li>
+              <li><a class="hero-chip" href="#browse"><i class="icon-laptop" aria-hidden="true"></i>Laptops</a></li>
+              <li><a class="hero-chip" href="#browse"><i class="icon-lamp-desk" aria-hidden="true"></i>Desk lamps</a></li>
+              <li><a class="hero-chip" href="#browse"><i class="icon-bike" aria-hidden="true"></i>Bikes</a></li>
+              <li><a class="hero-chip" href="#browse"><i class="icon-armchair" aria-hidden="true"></i>Dorm furniture</a></li>
+            </ul>
+            <ul class="hero-chips hero-chips-clone" aria-hidden="true">
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-book-text"></i>Textbooks</a></li>
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-file-text"></i>Lecture notes</a></li>
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-calculator"></i>Calculators</a></li>
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-laptop"></i>Laptops</a></li>
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-lamp-desk"></i>Desk lamps</a></li>
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-bike"></i>Bikes</a></li>
+              <li><a class="hero-chip" href="#browse" tabindex="-1"><i class="icon-armchair"></i>Dorm furniture</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="browse" class="sec browse" aria-labelledby="browse-title">
       <div class="wrap">
         <div class="browse-head reveal">

@@ -1,3 +1,192 @@
+.hero {
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 820px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--tagText);
+  font-size: 13px;
+  font-weight: 500;
+  animation: badge-glow 3.2s ease-in-out infinite;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: badge-pulse 3.2s ease-in-out infinite;
+}
+
+.hero-inner h1 {
+  max-width: 22ch;
+  color: var(--dark);
+  font-size: clamp(2rem, 5.4vw, 3.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.hero-lead {
+  max-width: 52ch;
+  margin-top: 18px;
+  line-height: 1.65;
+}
+
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  margin-top: 36px;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--shadowSearch);
+}
+
+.hero-search:focus-within {
+  box-shadow: 0 0 0 4px var(--ring), var(--shadowSearch);
+}
+
+.hero-search-icon {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.hero-search i,
+.hero-search-mobile i {
+  font-size: 18px;
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 8px;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.hero-search-submit {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+.hero-search-mobile {
+  width: min(100%, 280px);
+  margin: 28px auto 0;
+}
+
+.hero-chips-viewport {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 22px;
+}
+
+.hero-chips-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-chips {
+  display: contents;
+}
+
+.hero-chips-clone {
+  display: none;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-chip i {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.hero-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: 56px;
+  }
+
+  .hero-inner h1 {
+    max-width: none;
+    font-size: clamp(1.85rem, 9vw, 2.4rem);
+  }
+
+  .hero-chips-viewport {
+    overflow: hidden;
+    margin-top: 28px;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .hero-chips-track {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    gap: 0;
+    animation: chip-loop 28s linear infinite;
+  }
+
+  .hero-chips,
+  .hero-chips-clone {
+    display: flex;
+    gap: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero-badge-dot,
+  .hero-chips-track {
+    animation: none;
+  }
+
+  .hero-chip,
+  .hero-chip:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 .browse {
   background: var(--alt);
 }
