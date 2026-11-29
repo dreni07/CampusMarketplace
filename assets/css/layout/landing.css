@@ -13,8 +13,60 @@ body {
   padding: clamp(64px, 8vw, 104px) 0;
 }
 
+.sec-flush {
+  padding-top: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 48px;
+}
+
+.topbar .logo-name {
+  font-size: 20px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.back i {
+  font-size: 16px;
+}
+
+.back:hover {
+  background: var(--alt);
+  color: var(--text);
+}
+
+@media (max-width: 880px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+}
+
 @media (max-width: 520px) {
   .wrap {
     padding: 0 20px;
+  }
+
+  .sec {
+    padding: 40px 0;
+  }
+
+  .sec-flush {
+    padding-top: 0;
   }
 }
