@@ -64,6 +64,49 @@
   }
 }
 
+/* after the 520px block, so large buttons keep their height on mobile */
+.btn-lg {
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.btn-lg:hover {
+  box-shadow: var(--shadowButtonLarge);
+}
+
+.btn-lg:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-g {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-g:hover {
+  border-color: var(--borderStrong);
+  background: var(--white);
+}
+
+.btn:disabled {
+  opacity: 0.8;
+  cursor: progress;
+  transform: none;
+  box-shadow: none;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--spinnerTrack);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;
