@@ -26,6 +26,12 @@
   --success: #5E7D55;
   --successBg: #E6ECDD;
   --warningBg: #FBE4D8;
+  --errorBg: #FFF6F2;
+  --successBorder: #B9C7AE;
+  --placeholder: #9A8E8A;
+  --strengthFair: #D9662F;
+  --strengthGood: #8A7B55;
+  --ringError: rgba(177, 63, 31, 0.16);
   --backdrop: rgba(40, 30, 28, 0.35);
 
   --onDarkSurface: rgba(255, 255, 255, 0.06);
@@ -35,6 +41,8 @@
   --onDarkBorderStrong: rgba(255, 255, 255, 0.18);
   --onDarkSubtle: rgba(255, 255, 255, 0.2);
   --ringOnDark: rgba(252, 242, 229, 0.45);
+  --onDarkGlass: rgba(255, 255, 255, 0.07);
+  --spinnerTrack: rgba(255, 255, 255, 0.4);
 
   --shadowButton: 0 8px 18px -10px rgba(30, 25, 20, 0.45);
   --shadowCard: 0 18px 36px -24px rgba(30, 25, 20, 0.45);
@@ -44,6 +52,8 @@
   --shadowLabel: 0 4px 12px -8px rgba(0, 0, 0, 0.3);
   --shadowPhoto: 0 30px 60px -30px rgba(30, 25, 20, 0.45);
   --shadowSearch: 0 10px 30px -20px rgba(30, 25, 20, 0.4);
+  --shadowButtonLarge: 0 10px 22px -12px rgba(30, 25, 20, 0.45);
+  --shadowAccent: 0 16px 32px -16px rgba(236, 91, 56, 0.7);
 
   --radiusCard: 18px;
   --radiusCardMobile: 16px;

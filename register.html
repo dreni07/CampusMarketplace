@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account · CampusSwap</title>
+  <meta name="description" content="Create a free CampusSwap account with your university email to buy, sell and swap with students on your campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.52.0/font/lucide.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/layout/landing.css">
+  <link rel="stylesheet" href="assets/css/pages/landing/auth.css">
+</head>
+<body>
+  <div class="auth">
+    <div class="auth-col">
+      <header class="topbar">
+        <a class="logo" href="index.html" aria-label="CampusSwap home">
+          <span class="logo-mark"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.3A8 8 0 0 1 19.5 9.3M20.3 6.4L19.5 9.3L17.1 7.5M19.5 14.7A8 8 0 0 1 4.5 14.7M3.7 17.6L4.5 14.7L6.9 16.5"></path><path d="M12 8.4L16 10.4L12 12.4L8 10.4Z" fill="currentColor" stroke-width="1.4"></path><path d="M9.9 11.5v1.9c0 .8 1 1.4 2.1 1.4s2.1-.6 2.1-1.4v-1.9" stroke-width="1.6"></path></svg></span>
+          <span class="logo-name">Campus<span>Swap</span></span>
+        </a>
+        <a class="back" href="index.html"><i class="icon-chevron-left" aria-hidden="true"></i>Back to home</a>
+      </header>
+
+      <main class="auth-main">
+        <div class="auth-box">
+          <section class="auth-view" id="register-view" aria-labelledby="register-title">
+            <div class="auth-head">
+              <h1 class="auth-title" id="register-title">Create your account</h1>
+              <p class="auth-sub">Buy, sell and swap with students on your campus. It’s free.</p>
+            </div>
+
+            <button class="btn btn-g btn-lg" type="button" id="google-btn">
+              <img src="assets/images/icons/google.svg" alt="" width="20" height="20">
+              Sign up with Google
+            </button>
+
+            <p class="auth-divider">or with your university email</p>
+
+            <form class="auth-form" id="register-form" novalidate>
+              <div class="field">
+                <label for="reg-name">Full name</label>
+                <div class="input-wrap">
+                  <input class="input" id="reg-name" name="name" type="text" autocomplete="name" placeholder="e.g. Arta Krasniqi" required aria-describedby="name-error">
+                </div>
+                <p class="msg msg-error" id="name-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+              </div>
+
+              <div class="field field-icon">
+                <label for="reg-email">University email</label>
+                <div class="input-wrap">
+                  <input class="input" id="reg-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name.surname@student.uni-pr.edu" required aria-describedby="email-hint email-error">
+                  <span class="field-state" id="email-ok" hidden><i class="icon-circle-check" aria-hidden="true"></i></span>
+                </div>
+                <p class="msg msg-error" id="email-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+                <p class="msg msg-hint" id="email-hint"><i class="icon-graduation-cap" aria-hidden="true"></i>Only @student.uni-pr.edu addresses can join</p>
+              </div>
+
+              <div class="field field-icon">
+                <label for="reg-password">Password</label>
+                <div class="input-wrap">
+                  <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" aria-describedby="strength-label password-error">
+                  <button class="eye-btn" type="button" aria-label="Show password"><i class="icon-eye" aria-hidden="true"></i></button>
+                </div>
+                <div class="strength" id="strength" data-score="0" hidden>
+                  <div class="strength-bars"><span></span><span></span><span></span><span></span></div>
+                  <span class="strength-label" id="strength-label"></span>
+                </div>
+                <p class="msg msg-error" id="password-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+              </div>
+
+              <div class="field field-icon">
+                <label for="reg-confirm">Confirm password</label>
+                <div class="input-wrap">
+                  <input class="input" id="reg-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat your password" required aria-describedby="confirm-error">
+                  <button class="eye-btn" type="button" aria-label="Show password"><i class="icon-eye" aria-hidden="true"></i></button>
+                </div>
+                <p class="msg msg-error" id="confirm-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+                <p class="msg msg-ok" id="confirm-ok" hidden><i class="icon-check" aria-hidden="true"></i>Passwords match</p>
+              </div>
+
+              <button class="btn btn-p btn-lg auth-submit" type="submit" id="register-submit">
+                <span class="spinner" aria-hidden="true" hidden></span>
+                <span id="submit-label">Register</span>
+              </button>
+              <p class="msg msg-ok auth-success" id="register-success" role="status" hidden><i class="icon-circle-check" aria-hidden="true"></i>Your account is ready. Taking you to Log in…</p>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a class="auth-link" href="login.html">Log in</a></p>
+          </section>
+
+          <section class="auth-done" id="register-done" aria-labelledby="done-title" hidden>
+            <span class="done-icon"><i class="icon-mail" aria-hidden="true"></i></span>
+            <h2 class="done-title" id="done-title" tabindex="-1">Account created</h2>
+            <p class="done-text">Your Google account is connected. You can start browsing and posting right away.</p>
+            <a class="btn btn-p btn-lg done-cta" href="dashboard/index.html">Start browsing</a>
+            <button class="done-reset" type="button" id="done-reset">Use a different email</button>
+          </section>
+        </div>
+      </main>
+
+      <footer class="auth-foot">
+        <span>&copy; <span id="copyright-year">2026</span> CampusSwap &middot; A university team project</span>
+        <span class="auth-foot-links">
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="mailto:hello@campusswap.example">Help</a>
+        </span>
+      </footer>
+    </div>
+
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-panel panel-dark">
+        <svg class="auth-watermark" width="520" height="520" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.3A8 8 0 0 1 19.5 9.3M20.3 6.4L19.5 9.3L17.1 7.5M19.5 14.7A8 8 0 0 1 4.5 14.7M3.7 17.6L4.5 14.7L6.9 16.5"></path><path d="M12 8.4L16 10.4L12 12.4L8 10.4Z" fill="currentColor"></path><path d="M9.9 11.5v1.9c0 .8 1 1.4 2.1 1.4s2.1-.6 2.1-1.4v-1.9"></path></svg>
+
+        <div class="auth-intro">
+          <p class="eyebrow">Join CampusSwap</p>
+          <h2>Your campus, one marketplace.</h2>
+          <p class="lead">Pass on what you no longer need and find what you do — from students a few buildings away.</p>
+        </div>
+
+        <ul class="mini-list">
+          <li class="mini">
+            <span class="icon-box"><i class="icon-monitor"></i></span>
+            <span class="mini-info"><strong>24" monitor, 1080p</strong><span class="mini-meta">Like new · Student union</span></span>
+            <strong class="mini-price">€60</strong>
+          </li>
+          <li class="mini">
+            <span class="icon-box"><i class="icon-file-text"></i></span>
+            <span class="mini-info"><strong>Calculus I notes</strong><span class="mini-meta">Good · Swap available</span></span>
+            <strong class="mini-price">€5</strong>
+          </li>
+          <li class="mini">
+            <span class="icon-box"><i class="icon-calculator"></i></span>
+            <span class="mini-info"><strong>TI-84 Plus calculator</strong><span class="mini-meta">Like new · Engineering</span></span>
+            <strong class="mini-price">€25</strong>
+          </li>
+        </ul>
+
+        <figure class="quote">
+          <blockquote>“I sold all my first-year textbooks in one week and used the money for the new ones.”</blockquote>
+          <figcaption>
+            <span class="quote-avatar">AK</span>
+            <span class="quote-author"><strong>Amira K.</strong><span>2nd year, Economics</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/utils/validation.js"></script>
+  <script src="assets/js/utils/auth.js"></script>
+  <script src="assets/js/pages/landing/register.js"></script>
+</body>
+</html>
