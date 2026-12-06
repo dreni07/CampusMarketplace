@@ -165,8 +165,49 @@
   background: var(--strength);
 }
 
+.searchbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchbox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.searchbox i {
+  flex: none;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.searchbox input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  outline: none;
+}
+
+.searchbox input::placeholder {
+  color: var(--placeholder);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .msg {
     animation: none;
+  }
+
+  .searchbox {
+    transition: none;
   }
 }

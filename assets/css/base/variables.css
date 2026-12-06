@@ -33,6 +33,11 @@
   --strengthGood: #8A7B55;
   --ringError: rgba(177, 63, 31, 0.16);
   --backdrop: rgba(40, 30, 28, 0.35);
+  --navLabel: #8A7D79;
+  --navHoverBg: rgba(255, 250, 243, 0.6);
+  --avatarText: #3E3532;
+  --topbarBg: rgba(252, 242, 229, 0.88);
+  --drawerBackdrop: rgba(40, 30, 28, 0.4);
 
   --onDarkSurface: rgba(255, 255, 255, 0.06);
   --onDarkHover: rgba(255, 255, 255, 0.1);
@@ -54,6 +59,11 @@
   --shadowSearch: 0 10px 30px -20px rgba(30, 25, 20, 0.4);
   --shadowButtonLarge: 0 10px 22px -12px rgba(30, 25, 20, 0.45);
   --shadowAccent: 0 16px 32px -16px rgba(236, 91, 56, 0.7);
+  --shadowNavCurrent: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 18px -14px rgba(30, 25, 20, 0.45);
+  --shadowButtonDash: 0 10px 20px -12px rgba(30, 25, 20, 0.45);
+  --shadowDropdown: 0 24px 48px -24px rgba(30, 25, 20, 0.5);
+  --shadowToast: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  --shadowDrawer: 20px 0 40px -20px rgba(0, 0, 0, 0.4);
 
   --radiusCard: 18px;
   --radiusCardMobile: 16px;
