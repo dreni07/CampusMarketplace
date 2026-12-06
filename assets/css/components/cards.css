@@ -62,6 +62,10 @@
   color: var(--accentText);
 }
 
+.icon-box::before {
+  content: none;
+}
+
 .icon-box-accent {
   background: var(--accent);
   color: var(--onAccent);
@@ -69,6 +73,25 @@
 
 .icon-box-round {
   border-radius: 50%;
+}
+
+.avatar {
+  width: var(--avatarSize, 40px);
+  height: var(--avatarSize, 40px);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--avatarText);
+  font-size: var(--avatarFont, 14px);
+  font-weight: 700;
+}
+
+.avatar-accent {
+  background: var(--accent);
+  color: var(--white);
 }
 
 .listing {

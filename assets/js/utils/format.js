@@ -1,3 +1,5 @@
+const hoursAgo = (hours) => Date.now() - hours * 60 * 60 * 1000;
+
 const formatNumber = (number) => number.toLocaleString('en-US');
 
 const formatPrice = (price) => `€${formatNumber(price)}`;

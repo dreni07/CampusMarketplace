@@ -1,0 +1,48 @@
+const STUDENT = {
+  name: 'Arta Krasniqi',
+  initials: 'AK',
+  faculty: 'Computer Science',
+  year: '3rd year',
+  email: 'arta.krasniqi@student.uni-pr.edu',
+  rating: 4.9,
+  reviewCount: 23,
+  itemsSold: 18,
+  swapsCompleted: 6,
+  memberSince: '2024-09-01',
+  earnedThisSemester: 126,
+  salesThisSemester: 6,
+  meetingSpots: ['Main library', 'Student union'],
+  notifications: { swapOffers: true, priceDrops: true, weeklyDigest: false }
+};
+
+const MY_LISTINGS = [
+  { id: 101, title: 'Principles of Microeconomics', price: 14, cond: 'Good', cat: 'Books', icon: 'book-open', status: 'Active', views: 86, saves: 9, posted: hoursAgo(72) },
+  { id: 102, title: 'Casio graphing calculator', price: 30, cond: 'Like new', cat: 'Electronics', icon: 'calculator', status: 'Active', views: 54, saves: 6, posted: hoursAgo(120) },
+  { id: 103, title: 'Bluetooth speaker', price: 18, cond: 'Good', cat: 'Electronics', icon: 'headphones', status: 'Reserved', views: 40, saves: 3, posted: hoursAgo(168) },
+  { id: 104, title: 'Data Structures lecture notes', price: 7, cond: 'Good', cat: 'Notes', icon: 'notebook-text', status: 'Sold', views: 72, saves: 11, posted: hoursAgo(336) },
+  { id: 105, title: 'Winter jacket, size L', price: 20, cond: 'Good', cat: 'Clothing', icon: 'shirt', status: 'Active', views: 23, saves: 2, posted: hoursAgo(336) }
+];
+
+const SWAP_OFFERS = [
+  { id: 1, direction: 'received', from: 'Jonas M.', initials: 'JM', theirItem: 'Calculus I handwritten notes', theirIcon: 'notebook-text', cash: '+ €4', yourItem: 'Introduction to Psychology', yourIcon: 'book-open', status: 'Pending', when: '3 hours ago', note: 'I need the psych book next semester — my notes are colour-coded!' },
+  { id: 2, direction: 'received', from: 'Sara P.', initials: 'SP', theirItem: 'Ergonomic desk chair', theirIcon: 'armchair', cash: '', yourItem: '24" monitor', yourIcon: 'monitor', status: 'Pending', when: 'Yesterday', note: 'Moving into a smaller room, a monitor would help a lot.' },
+  { id: 3, direction: 'sent', from: 'Mark T.', initials: 'MT', theirItem: 'Noise-cancelling headphones', theirIcon: 'headphones', cash: '+ €10 from you', yourItem: 'Bluetooth speaker', yourIcon: 'headphones', status: 'Waiting', when: '2 days ago', note: '' },
+  { id: 4, direction: 'received', from: 'Nora K.', initials: 'NK', theirItem: 'Organic Chemistry notes', theirIcon: 'notebook-text', cash: '', yourItem: 'Chemistry lab coat', yourIcon: 'shirt', status: 'Completed', when: 'Last week', note: '' }
+];
+
+const ACTIVITY = [
+  { icon: 'heart', text: 'Lena saved your Microeconomics textbook', time: '2 hours ago', href: 'my-listings.html' },
+  { icon: 'arrow-left-right', text: 'New swap offer from Jonas for Introduction to Psychology', time: '3 hours ago', href: 'swaps.html' },
+  { icon: 'eye', text: 'Your graphing calculator reached 50 views', time: 'Yesterday', href: 'my-listings.html' },
+  { icon: 'trending-up', text: 'Price drop on a saved item: city bike now €70', time: 'Yesterday', href: 'saved.html' }
+];
+
+const REVIEWS = [
+  { initials: 'LM', name: 'Lena M.', when: '2 weeks ago', stars: 5, text: 'Book was exactly as described and Arta was right on time at the library.' },
+  { initials: 'DR', name: 'David R.', when: '1 month ago', stars: 5, text: 'Smooth swap, friendly and quick to reply.' },
+  { initials: 'NK', name: 'Nora K.', when: '1 month ago', stars: 5, text: 'Great notes, very organised. Would trade again.' }
+];
+
+seedStorage('myListings', MY_LISTINGS);
+seedStorage('swapOffers', SWAP_OFFERS);
+seedStorage('saved', [3, 6, 8, 15]);
