@@ -267,13 +267,6 @@ a.row:hover {
   text-align: right;
 }
 
-.stat-link:focus-visible,
-a.row:focus-visible,
-.listing-link:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px var(--ring);
-}
-
 @media (max-width: 1180px) {
   .overview-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
