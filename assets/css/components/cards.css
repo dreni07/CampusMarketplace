@@ -286,11 +286,6 @@
   color: var(--white);
 }
 
-.fav:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px var(--ring);
-}
-
 .listing-row {
   display: flex;
   justify-content: space-between;
