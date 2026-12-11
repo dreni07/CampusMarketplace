@@ -1,25 +1,10 @@
-const CATEGORIES = ['All', 'Books', 'Notes', 'Electronics', 'Furniture', 'Dorm essentials', 'Clothing', 'Sports'];
-
-const PRICES = [
-  { label: 'Any', max: 0 },
-  { label: 'Under €10', max: 10 },
-  { label: 'Under €25', max: 25 },
-  { label: 'Under €50', max: 50 }
-];
-
-const SORTS = [
-  { label: 'Newest', value: 'newest' },
-  { label: 'Price ↑', value: 'low' },
-  { label: 'Price ↓', value: 'high' }
-];
-
 const marketListings = loadFromStorage('listings').filter((item) => !item.sold);
 
 const searchInput = document.querySelector('#market-search');
 const topSearchInput = document.querySelector('#top-search');
-const sortList = document.querySelector('.sort');
-const categoryList = document.querySelector('.category-chips');
-const priceList = document.querySelector('.price-chips');
+const sortButtons = document.querySelectorAll('.sort-btn');
+const categoryButtons = document.querySelectorAll('.category-chips .chip');
+const priceButtons = document.querySelectorAll('.price-chips .chip');
 const swapSwitch = document.querySelector('.switch-btn');
 const resultNumber = document.querySelector('#result-number');
 const marketGrid = document.querySelector('.market-grid');
@@ -73,43 +58,33 @@ const showResults = () => {
   emptyState.hidden = results.length > 0;
 };
 
-const addChoiceButton = (list, className, label, isOn, onPick) => {
-  const listItem = document.createElement('li');
-  const button = document.createElement('button');
-
-  button.type = 'button';
-  button.className = className;
-  button.textContent = label;
-  button.setAttribute('aria-pressed', String(isOn));
-
-  button.addEventListener('click', () => {
-    list.querySelectorAll('button').forEach((other) => {
-      other.setAttribute('aria-pressed', 'false');
-    });
-    button.setAttribute('aria-pressed', 'true');
-    onPick();
-    showResults();
+const pressButton = (buttons, chosenButton) => {
+  buttons.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button === chosenButton));
   });
-
-  listItem.append(button);
-  list.append(listItem);
 };
 
-SORTS.forEach((sort) => {
-  addChoiceButton(sortList, 'sort-btn', sort.label, sort.value === chosenSort, () => {
-    chosenSort = sort.value;
+sortButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    chosenSort = button.value;
+    pressButton(sortButtons, button);
+    showResults();
   });
 });
 
-CATEGORIES.forEach((category) => {
-  addChoiceButton(categoryList, 'chip', category, category === chosenCategory, () => {
-    chosenCategory = category;
+categoryButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    chosenCategory = button.value;
+    pressButton(categoryButtons, button);
+    showResults();
   });
 });
 
-PRICES.forEach((price) => {
-  addChoiceButton(priceList, 'chip chip-sm', price.label, price.max === chosenMax, () => {
-    chosenMax = price.max;
+priceButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    chosenMax = Number(button.value);
+    pressButton(priceButtons, button);
+    showResults();
   });
 });
 
@@ -128,12 +103,6 @@ swapSwitch.addEventListener('click', () => {
   showResults();
 });
 
-const pressFirstButton = (list) => {
-  list.querySelectorAll('button').forEach((button, index) => {
-    button.setAttribute('aria-pressed', String(index === 0));
-  });
-};
-
 document.querySelector('.clear-filters').addEventListener('click', () => {
   searchText = '';
   chosenCategory = 'All';
@@ -142,8 +111,8 @@ document.querySelector('.clear-filters').addEventListener('click', () => {
 
   searchInput.value = '';
   swapSwitch.setAttribute('aria-checked', 'false');
-  pressFirstButton(categoryList);
-  pressFirstButton(priceList);
+  pressButton(categoryButtons, categoryButtons[0]);
+  pressButton(priceButtons, priceButtons[0]);
 
   showResults();
   searchInput.focus();

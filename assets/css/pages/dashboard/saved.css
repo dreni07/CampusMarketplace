@@ -8,11 +8,6 @@
   color: var(--muted);
 }
 
-.listing-link:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px var(--ring);
-}
-
 @media (max-width: 560px) {
   .saved-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -96,15 +96,33 @@
             <label class="sr" for="market-search">Search listings</label>
             <input id="market-search" type="search" placeholder="Search textbooks, notes, electronics…">
           </form>
-          <ul class="sort" aria-label="Sort"></ul>
+          <ul class="sort" aria-label="Sort">
+            <li><button class="sort-btn" type="button" value="newest" aria-pressed="true">Newest</button></li>
+            <li><button class="sort-btn" type="button" value="low" aria-pressed="false">Price ↑</button></li>
+            <li><button class="sort-btn" type="button" value="high" aria-pressed="false">Price ↓</button></li>
+          </ul>
         </div>
 
-        <ul class="chip-list category-chips" aria-label="Category"></ul>
+        <ul class="chip-list category-chips" aria-label="Category">
+          <li><button class="chip" type="button" value="All" aria-pressed="true">All</button></li>
+          <li><button class="chip" type="button" value="Books" aria-pressed="false">Books</button></li>
+          <li><button class="chip" type="button" value="Notes" aria-pressed="false">Notes</button></li>
+          <li><button class="chip" type="button" value="Electronics" aria-pressed="false">Electronics</button></li>
+          <li><button class="chip" type="button" value="Furniture" aria-pressed="false">Furniture</button></li>
+          <li><button class="chip" type="button" value="Dorm essentials" aria-pressed="false">Dorm essentials</button></li>
+          <li><button class="chip" type="button" value="Clothing" aria-pressed="false">Clothing</button></li>
+          <li><button class="chip" type="button" value="Sports" aria-pressed="false">Sports</button></li>
+        </ul>
 
         <div class="market-filters">
           <div class="price-filter">
             <span class="filter-label" id="price-label">Price</span>
-            <ul class="chip-list price-chips" aria-labelledby="price-label"></ul>
+            <ul class="chip-list price-chips" aria-labelledby="price-label">
+              <li><button class="chip chip-sm" type="button" value="0" aria-pressed="true">Any</button></li>
+              <li><button class="chip chip-sm" type="button" value="10" aria-pressed="false">Under €10</button></li>
+              <li><button class="chip chip-sm" type="button" value="25" aria-pressed="false">Under €25</button></li>
+              <li><button class="chip chip-sm" type="button" value="50" aria-pressed="false">Under €50</button></li>
+            </ul>
           </div>
           <button class="switch-btn" type="button" role="switch" aria-checked="false">
             <span class="switch" aria-hidden="true"></span>Open to swaps only
