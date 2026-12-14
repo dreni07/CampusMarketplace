@@ -1,5 +1,5 @@
 function App() {
-  return null
+  return <main id="top"></main>
 }
 
 export default App
