@@ -761,7 +761,7 @@
     "brand  market safety contact"
     "social market safety contact"
     "line   line   line   line"
-    "copy   copy   legal  legal";
+    "copy   copy   copy   copy";
   column-gap: 40px;
 }
 
@@ -848,18 +848,15 @@
 }
 
 .footer-links,
-.footer-copyright,
-.footer-legal {
+.footer-copyright {
   color: var(--onDarkMuted);
 }
 
-.footer-links a,
-.footer-legal a {
+.footer-links a {
   transition: color 0.2s ease;
 }
 
-.footer-links a:hover,
-.footer-legal a:hover {
+.footer-links a:hover {
   color: var(--onDark);
 }
 
@@ -871,21 +868,10 @@
   text-decoration: underline;
 }
 
-.footer-copyright,
-.footer-legal {
-  padding-top: 24px;
-  font-size: 14px;
-}
-
 .footer-copyright {
   grid-area: copy;
-}
-
-.footer-legal {
-  grid-area: legal;
-  justify-self: end;
-  display: flex;
-  gap: 20px;
+  padding-top: 24px;
+  font-size: 14px;
 }
 
 @media (max-width: 880px) {
@@ -896,7 +882,7 @@
       "social market"
       "safety contact"
       "line   line"
-      "copy   legal";
+      "copy   copy";
   }
 
   .footer-safety,
@@ -912,7 +898,7 @@
 
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "brand" "market" "safety" "contact" "line" "copy" "social" "legal";
+    grid-template-areas: "brand" "market" "safety" "contact" "line" "copy" "social";
   }
 
   .footer-grid::before {
@@ -945,8 +931,7 @@
   }
 
   .footer-copyright,
-  .footer-socials,
-  .footer-legal {
+  .footer-socials {
     justify-self: center;
     text-align: center;
   }
