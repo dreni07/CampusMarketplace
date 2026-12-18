@@ -77,6 +77,11 @@ html {
   color: var(--navHover);
 }
 
+.header-link[aria-current] {
+  color: var(--navHover);
+  font-weight: 700;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -195,6 +200,11 @@ html {
 
 .mobile-menu-link:hover {
   color: var(--navHover);
+}
+
+.mobile-menu-link[aria-current] {
+  color: var(--navHover);
+  font-weight: 700;
 }
 
 .mobile-menu-icon {
