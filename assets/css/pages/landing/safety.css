@@ -1,0 +1,85 @@
+.safety-page {
+  padding-top: 24px;
+}
+
+.safety-page .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.safety-head h1 {
+  font-size: 34px;
+}
+
+.safety-head .lead {
+  max-width: 560px;
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.safety-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+}
+
+.safety-card h2 {
+  font-size: 21px;
+}
+
+.safety-icon {
+  --iconBoxSize: 52px;
+  border-radius: 16px;
+  font-size: 24px;
+}
+
+.safety-list {
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--muted);
+}
+
+.safety-list li + li {
+  margin-top: 8px;
+}
+
+.safety-list li::marker {
+  color: var(--accentText);
+}
+
+.safety-list a {
+  color: var(--accentText);
+  font-weight: 600;
+}
+
+.safety-list a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .safety-page {
+    padding-top: 16px;
+  }
+
+  .safety-page .wrap {
+    gap: 26px;
+  }
+
+  .safety-head h1 {
+    font-size: 28px;
+  }
+
+  .safety-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .safety-card {
+    padding: 22px;
+  }
+}
