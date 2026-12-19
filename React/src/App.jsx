@@ -1,5 +1,12 @@
+import Navbar from "@/sections/Navbar"
+
 function App() {
-  return <main id="top"></main>
+  return (
+    <>
+      <Navbar />
+      <main id="top"></main>
+    </>
+  )
 }
 
 export default App
