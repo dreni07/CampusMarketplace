@@ -1,9 +1,9 @@
 // The links of the mobile menu. icon is the name of a Lucide icon.
 const MENU_LINKS = [
   { label: 'Browse', href: '#browse', icon: 'search' },
-  { label: 'Sell', href: '#sell', icon: 'tag' },
+  { label: 'How it works', href: '#how', icon: 'circle-help' },
   { label: 'Swap', href: '#swap', icon: 'arrow-left-right' },
-  { label: 'How it works', href: '#how', icon: 'circle-help' }
+  { label: 'Sell', href: '#sell', icon: 'tag' }
 ];
 
 const menuButton = document.querySelector('.header-menu-btn');
