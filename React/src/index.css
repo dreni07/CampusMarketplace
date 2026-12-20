@@ -109,7 +109,10 @@
     @apply bg-background text-foreground text-base/[1.6] mobile:text-[15px]/[1.55];
   }
   html {
-    @apply font-sans;
+    @apply font-sans motion-safe:scroll-smooth;
+  }
+  main, section {
+    @apply scroll-mt-20;
   }
   h1, h2, h3, h4 {
     @apply font-heading font-semibold tracking-[-0.02em] leading-[1.15] text-balance;

@@ -1,4 +1,4 @@
-function Logo() {
+function Logo({ accent = false }) {
   return (
     <span className="flex items-center gap-2.5 font-heading text-[21px] font-bold tracking-[-0.03em] mobile:gap-[9px] mobile:text-[19px]">
       <span className="flex size-[38px] items-center justify-center rounded-[12px] bg-primary text-white mobile:size-[34px] mobile:rounded-[11px]">
@@ -8,7 +8,7 @@ function Logo() {
           <path d="M9.9 11.5v1.9c0 .8 1 1.4 2.1 1.4s2.1-.6 2.1-1.4v-1.9" strokeWidth="1.6" />
         </svg>
       </span>
-      CampusSwap
+      <span>Campus<span className={accent ? "text-accentText" : undefined}>Swap</span></span>
     </span>
   )
 }
