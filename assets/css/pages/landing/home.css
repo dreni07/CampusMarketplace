@@ -713,6 +713,7 @@
   justify-content: space-between;
   gap: 28px;
   padding: clamp(32px, 5vw, 64px);
+  background: linear-gradient(120deg, var(--dark) 40%, var(--accentText));
 }
 
 .cta-text {
