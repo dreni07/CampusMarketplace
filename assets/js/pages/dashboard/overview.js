@@ -3,7 +3,11 @@ const myListings = loadFromStorage('myListings');
 const swapOffers = loadFromStorage('swapOffers');
 
 const activeListings = myListings.filter((item) => item.status === 'Active');
+const soldListings = myListings.filter((item) => item.status === 'Sold');
 const offersWaiting = swapOffers.filter((offer) => offer.direction === 'received' && offer.status === 'Pending');
+
+const sales = [...STUDENT.pastSales, ...soldListings.map((item) => item.price)];
+const earned = sales.reduce((total, price) => total + price, 0);
 
 const firstName = STUDENT.name.split(' ')[0];
 document.querySelector('#welcome-title').textContent = `Welcome back, ${firstName}`;
@@ -18,8 +22,8 @@ document.querySelector('.welcome-line').textContent = welcomeLine;
 
 document.querySelector('#stat-active').textContent = activeListings.length;
 document.querySelector('#note-active').textContent = `${myListings.length} total`;
-document.querySelector('#stat-earned').textContent = formatPrice(STUDENT.earnedThisSemester);
-document.querySelector('#note-earned').textContent = `${STUDENT.salesThisSemester} sales`;
+document.querySelector('#stat-earned').textContent = formatPrice(earned);
+document.querySelector('#note-earned').textContent = `${sales.length} sales`;
 document.querySelector('#stat-offers').textContent = offersWaiting.length;
 
 const pickedGrid = document.querySelector('.picked-grid');
