@@ -168,6 +168,12 @@
 
 .top-avatar .avatar {
   --avatarSize: 44px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-avatar:hover .avatar {
+  transform: translateY(-1px);
+  box-shadow: var(--shadowButtonDash);
 }
 
 @media (max-width: 960px) {
@@ -212,7 +218,12 @@
   }
 
   .dash .icon-btn,
-  .notif-row {
+  .notif-row,
+  .top-avatar .avatar {
     transition: none;
+  }
+
+  .top-avatar:hover .avatar {
+    transform: none;
   }
 }
