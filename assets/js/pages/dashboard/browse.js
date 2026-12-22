@@ -110,6 +110,8 @@ document.querySelector('.clear-filters').addEventListener('click', () => {
   swapsOnly = false;
 
   searchInput.value = '';
+  topSearchInput.value = '';
+  history.replaceState(null, '', window.location.pathname);
   swapSwitch.setAttribute('aria-checked', 'false');
   pressButton(categoryButtons, categoryButtons[0]);
   pressButton(priceButtons, priceButtons[0]);
