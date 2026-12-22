@@ -142,12 +142,20 @@
   transition: transform 0.25s ease;
 }
 
+.switch-btn:hover .switch {
+  background: var(--tag);
+}
+
 .switch-btn[aria-checked="true"] .switch {
   background: var(--accent);
 }
 
 .switch-btn[aria-checked="true"] .switch::after {
   transform: translateX(18px);
+}
+
+.switch-btn[aria-checked="true"]:hover .switch {
+  background: var(--accentText);
 }
 
 .result-count {
