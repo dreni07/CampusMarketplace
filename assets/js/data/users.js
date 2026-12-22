@@ -9,8 +9,7 @@ const STUDENT = {
   itemsSold: 18,
   swapsCompleted: 6,
   memberSince: '2024-09-01',
-  earnedThisSemester: 126,
-  salesThisSemester: 6,
+  pastSales: [22, 35, 15, 27, 20],
   meetingSpots: ['Main library', 'Student union'],
   notifications: { swapOffers: true, priceDrops: true, weeklyDigest: false }
 };
