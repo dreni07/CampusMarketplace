@@ -120,4 +120,6 @@ document.querySelector('.clear-filters').addEventListener('click', () => {
   searchInput.focus();
 });
 
+if (window.location.hash === '#market-search') searchInput.focus();
+
 showResults();

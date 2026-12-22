@@ -35,6 +35,10 @@ const listingCard = (item) => {
   return card;
 };
 
+document.querySelector('.hero-search-mobile').addEventListener('click', () => {
+  window.location.href = 'dashboard/browse.html#market-search';
+});
+
 const freshListings = loadFromStorage('listings')
   .sort((a, b) => b.posted - a.posted)
   .slice(0, 8);
