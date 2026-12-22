@@ -987,6 +987,10 @@
   transform: translateY(-3px);
 }
 
+.menu-open .to-top {
+  display: none;
+}
+
 @media (max-width: 520px) {
   .to-top {
     right: 16px;
