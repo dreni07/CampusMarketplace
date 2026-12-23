@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { ArrowLeftRight, ChevronRight, CircleQuestionMark, Menu, Search, Tag, X } from "lucide-react"
+import DemoNotice from "@/components/DemoNotice"
 import Logo from "@/components/Logo"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -66,12 +67,12 @@ function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button className="min-h-[42px] px-6 mobile:hidden" variant="outline" asChild>
-            <a href="../register.html">Register</a>
-          </Button>
-          <Button className="min-h-[42px] px-[30px] mobile:min-h-10 mobile:px-[18px] mobile:text-[14px]" asChild>
-            <a href="../login.html">Log in</a>
-          </Button>
+          <DemoNotice>
+            <Button className="min-h-[42px] px-6 mobile:hidden" variant="outline">Register</Button>
+          </DemoNotice>
+          <DemoNotice>
+            <Button className="min-h-[42px] px-[30px] mobile:min-h-10 mobile:px-[18px] mobile:text-[14px]">Log in</Button>
+          </DemoNotice>
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger className={`${iconButton} hidden tablet:flex`} aria-label="Open menu">
@@ -116,12 +117,12 @@ function Navbar() {
                 </nav>
 
                 <div className="mt-auto flex flex-col gap-2.5">
-                  <Button asChild>
-                    <a href="../login.html">Log in</a>
-                  </Button>
-                  <Button variant="outline" asChild>
-                    <a href="../register.html">Register</a>
-                  </Button>
+                  <DemoNotice>
+                    <Button>Log in</Button>
+                  </DemoNotice>
+                  <DemoNotice>
+                    <Button variant="outline">Register</Button>
+                  </DemoNotice>
                 </div>
               </div>
             </SheetContent>

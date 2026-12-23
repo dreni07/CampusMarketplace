@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react"
+import DemoNotice from "@/components/DemoNotice"
 import Section from "@/components/Section"
 import { Button } from "@/components/ui/button"
 
@@ -14,12 +15,12 @@ function SellCta() {
         </div>
 
         <div className="flex flex-wrap gap-3 mobile:flex-col">
-          <Button asChild>
-            <a href="../login.html">
+          <DemoNotice>
+            <Button>
               <Plus size={18} aria-hidden="true" />
               Post an item
-            </a>
-          </Button>
+            </Button>
+          </DemoNotice>
           <Button asChild variant="outlineOnDark">
             <a href="#browse">Start browsing</a>
           </Button>
