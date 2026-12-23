@@ -32,7 +32,7 @@ function FreshOnCampus() {
         </a>
       </Reveal>
 
-      <div className="mt-7 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4 mobile:mt-5 mobile:gap-3">
+      <div className="mt-7 grid grid-cols-4 gap-5 tablet:grid-cols-2 mobile:mt-5 mobile:gap-3">
         {fresh.map((listing, index) => (
           <Reveal key={listing.id} className={cn(delays[index % 4], index >= 6 && "mobile:hidden")}>
             <ListingCard

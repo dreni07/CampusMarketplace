@@ -176,6 +176,12 @@
   box-shadow: var(--shadowButtonDash);
 }
 
+@media (max-width: 1180px) {
+  .top-search {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .menu-btn {
     display: flex;
@@ -187,10 +193,6 @@
 
   .dash-content {
     padding: 20px 16px 48px;
-  }
-
-  .top-search {
-    display: none;
   }
 
   .notif {
@@ -205,6 +207,10 @@
 }
 
 @media (max-width: 560px) {
+  .dash-top {
+    gap: 10px;
+  }
+
   .top-sub,
   .top-post {
     display: none;

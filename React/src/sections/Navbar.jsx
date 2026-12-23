@@ -71,7 +71,7 @@ function Navbar() {
             <Button className="min-h-[42px] px-6 mobile:hidden" variant="outline">Register</Button>
           </DemoNotice>
           <DemoNotice>
-            <Button className="min-h-[42px] px-[30px] mobile:min-h-10 mobile:px-[18px] mobile:text-[14px]">Log in</Button>
+            <Button className="min-h-[42px] px-[30px] mobile:hidden">Log in</Button>
           </DemoNotice>
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>

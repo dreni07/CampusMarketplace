@@ -1,3 +1,4 @@
+import { X } from "lucide-react"
 import DemoNotice from "@/components/DemoNotice"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
@@ -20,6 +21,7 @@ function ListingDialog({ listing, onClose }) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
+        showCloseButton={false}
         onCloseAutoFocus={() => document.getElementById(`listing-${listing.id}`).focus()}
         className="flex max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl gap-0 overflow-y-auto rounded-3xl bg-background p-0 sm:max-w-4xl tablet:flex-col">
         <div className="relative w-1/2 shrink-0 bg-photo tablet:aspect-4/3 tablet:w-full">
@@ -67,6 +69,12 @@ function ListingDialog({ listing, onClose }) {
             </div>
           )}
         </div>
+
+        <DialogClose asChild>
+          <Button variant="outline" size="icon" className="absolute top-3 right-3 size-10 bg-card" aria-label="Close">
+            <X className="size-[18px]" aria-hidden="true" />
+          </Button>
+        </DialogClose>
       </DialogContent>
     </Dialog>
   )
