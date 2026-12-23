@@ -1,3 +1,4 @@
+import DemoNotice from "@/components/DemoNotice"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableHead, TableRow } from "@/components/ui/table"
@@ -55,13 +56,13 @@ function ListingDialog({ listing, onClose }) {
             </div>
           ) : (
             <div className="flex flex-wrap gap-3">
-              <Button asChild className="mobile:w-full">
-                <a href="../login.html">Buy for {formatPrice(listing.price)}</a>
-              </Button>
+              <DemoNotice>
+                <Button className="mobile:w-full">Buy for {formatPrice(listing.price)}</Button>
+              </DemoNotice>
               {listing.swap && (
-                <Button asChild variant="outline" className="mobile:w-full">
-                  <a href="../login.html">Offer a swap</a>
-                </Button>
+                <DemoNotice>
+                  <Button variant="outline" className="mobile:w-full">Offer a swap</Button>
+                </DemoNotice>
               )}
             </div>
           )}
