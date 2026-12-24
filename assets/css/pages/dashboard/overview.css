@@ -235,10 +235,6 @@ a.row:hover {
 }
 
 @media (max-width: 1180px) {
-  .overview-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .overview-columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -256,7 +252,12 @@ a.row:hover {
 
 @media (max-width: 560px) {
   .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .overview-stats li:last-child {
+    grid-column: 1 / -1;
   }
 
   .stat-link {

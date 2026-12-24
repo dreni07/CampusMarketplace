@@ -114,10 +114,19 @@
   text-align: right;
 }
 
+.my-listing-row .pill {
+  min-width: 84px;
+  justify-content: center;
+}
+
 .my-listing-actions {
   display: flex;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.my-listing-status {
+  min-width: 104px;
 }
 
 @media (max-width: 760px) {
@@ -150,6 +159,14 @@
 
   .my-listing-row {
     padding: 12px 14px;
+  }
+
+  .my-listing-info {
+    flex-basis: calc(100% - 54px); /* thumb + gap, so pill and price drop to the next line */
+  }
+
+  .my-listing-price {
+    margin-left: auto;
   }
 }
 

@@ -324,6 +324,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  margin-top: auto;
 }
 
 .dash .listing-body {
@@ -342,6 +343,10 @@
 .listing-meta-start {
   justify-content: flex-start;
   gap: 4px;
+}
+
+.listing-meta-start .listing-where::before {
+  content: "· "; /* hides with the place on mobile, so no dot is left behind */
 }
 
 .listing-seller {
