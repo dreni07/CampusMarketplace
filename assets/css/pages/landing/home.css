@@ -221,7 +221,7 @@
 
 .browse-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -235,6 +235,12 @@
 
 .browse-grid > :nth-child(4n + 4) {
   --revealDelay: 210ms;
+}
+
+@media (max-width: 880px) {
+  .browse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 520px) {
@@ -291,7 +297,7 @@
 
 .how-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -327,6 +333,12 @@
 
 .how-card p {
   color: var(--muted);
+}
+
+@media (max-width: 880px) {
+  .how-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 520px) {
@@ -713,6 +725,7 @@
   justify-content: space-between;
   gap: 28px;
   padding: clamp(32px, 5vw, 64px);
+  background: linear-gradient(120deg, var(--dark) 40%, var(--accentText));
 }
 
 .cta-text {
@@ -984,6 +997,10 @@
   background: var(--accent);
   color: var(--white);
   transform: translateY(-3px);
+}
+
+.menu-open .to-top {
+  display: none;
 }
 
 @media (max-width: 520px) {

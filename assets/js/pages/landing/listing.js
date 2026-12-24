@@ -12,6 +12,7 @@ const showListing = (item) => {
   if (item.image) {
     photo.src = LISTING_PHOTO_DIR + item.image;
     photo.alt = item.alt;
+    document.querySelector('.listing-no-photo').remove();
   } else {
     photo.hidden = true;
   }

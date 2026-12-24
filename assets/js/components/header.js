@@ -1,15 +1,14 @@
 // The links of the mobile menu. icon is the name of a Lucide icon.
 const MENU_LINKS = [
   { label: 'Browse', href: '#browse', icon: 'search' },
-  { label: 'Sell', href: '#sell', icon: 'tag' },
+  { label: 'How it works', href: '#how', icon: 'circle-help' },
   { label: 'Swap', href: '#swap', icon: 'arrow-left-right' },
-  { label: 'How it works', href: '#how', icon: 'circle-help' }
+  { label: 'Sell', href: '#sell', icon: 'tag' }
 ];
 
-const menuButton = document.querySelector('.header-menu-btn');
-const mobileMenu = document.querySelector('#mobile-menu');
-const menuCloseButton = document.querySelector('.mobile-menu-close');
-const menuLinkList = document.querySelector('.mobile-menu-links');
+const $menuButton = $('.header-menu-btn');
+const $mobileMenu = $('#mobile-menu');
+const $menuCloseButton = $('.mobile-menu-close');
 
 // Turns one link object into the HTML of one menu row
 const menuRow = (link) => `
@@ -22,43 +21,53 @@ const menuRow = (link) => `
   </li>
 `;
 
-menuLinkList.innerHTML = MENU_LINKS.map(menuRow).join('');
+$('.mobile-menu-links').html(MENU_LINKS.map(menuRow).join(''));
 
 const openMenu = () => {
-  mobileMenu.classList.add('is-open');
-  document.body.classList.add('menu-open');
-  menuButton.setAttribute('aria-expanded', 'true');
-  menuCloseButton.focus();
+  $mobileMenu.addClass('is-open');
+  $('body').addClass('menu-open');
+  $menuButton.attr('aria-expanded', 'true');
+  $menuCloseButton.trigger('focus');
 };
 
 const closeMenu = () => {
-  mobileMenu.classList.remove('is-open');
-  document.body.classList.remove('menu-open');
-  menuButton.setAttribute('aria-expanded', 'false');
+  $mobileMenu.removeClass('is-open');
+  $('body').removeClass('menu-open');
+  $menuButton.attr('aria-expanded', 'false');
 };
 
-const isMenuOpen = () => mobileMenu.classList.contains('is-open');
+$menuButton.on('click', openMenu);
 
-menuButton.addEventListener('click', openMenu);
-
-menuCloseButton.addEventListener('click', () => {
+$menuCloseButton.on('click', () => {
   closeMenu();
-  menuButton.focus();
+  $menuButton.trigger('focus');
 });
 
 // Choosing a link closes the menu, and the page jumps to that section
-document.querySelectorAll('.mobile-menu a').forEach((link) => {
-  link.addEventListener('click', closeMenu);
-});
+$('.mobile-menu a').on('click', closeMenu);
 
 // A click on the dimmed area around the panel closes the menu too
-mobileMenu.addEventListener('click', (event) => {
-  if (event.target === mobileMenu) closeMenu();
+$mobileMenu.on('click', (event) => {
+  if (event.target === event.currentTarget) closeMenu();
 });
 
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && isMenuOpen()) {
+$(document).on('keydown', (event) => {
+  if (event.key === 'Escape' && $mobileMenu.hasClass('is-open')) {
     closeMenu();
-    menuButton.focus();
+    $menuButton.trigger('focus');
   }
 });
+
+const navLinks = document.querySelectorAll('.header-link, .mobile-menu-link');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    navLinks.forEach((link) => {
+      if (link.getAttribute('href') !== `#${entry.target.id}`) return;
+      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  });
+}, { rootMargin: '-50% 0px -50% 0px' });
+
+MENU_LINKS.forEach((link) => sectionObserver.observe(document.querySelector(link.href)));

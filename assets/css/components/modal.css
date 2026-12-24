@@ -208,11 +208,26 @@
   cursor: pointer;
 }
 
+.modal-close,
+.modal-heart {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.modal-close:hover,
+.modal-heart:hover {
+  border-color: var(--borderStrong);
+  background-color: var(--white);
+}
+
 /* The heart when the item is saved: coral */
 .modal-heart[aria-pressed="true"] {
   border-color: var(--accent);
   background-color: var(--warningBg);
   color: var(--accent);
+}
+
+.modal-heart[aria-pressed="true"]:hover {
+  background-color: var(--white);
 }
 
 /* ---------- Swap offer form ---------- */
@@ -317,5 +332,10 @@
   .modal[open],
   .modal::backdrop {
     animation: none;
+  }
+
+  .modal-close,
+  .modal-heart {
+    transition: none;
   }
 }
