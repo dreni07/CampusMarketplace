@@ -1,3 +1,18 @@
+const $heroSearch = $('.hero-search');
+const $heroInput = $('#hero-q');
+
+$heroSearch.on('submit', (event) => {
+  event.preventDefault();
+  const searchText = $heroInput.val().trim();
+
+  if (!searchText) {
+    $heroInput.trigger('focus');
+    return;
+  }
+
+  window.location.href = `dashboard/browse.html?q=${encodeURIComponent(searchText)}`;
+});
+
 const getSavedIds = () => loadFromStorage('saved') || [];
 
 const toggleSaved = (id, heart) => {
