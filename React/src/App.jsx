@@ -1,4 +1,5 @@
 import BackToTop from "@/sections/BackToTop"
+import Footer from "@/sections/Footer"
 import FreshOnCampus from "@/sections/FreshOnCampus"
 import HowItWorks from "@/sections/HowItWorks"
 import Navbar from "@/sections/Navbar"
@@ -15,6 +16,7 @@ function App() {
         <SwapHighlight />
         <SellCta />
       </main>
+      <Footer />
       <BackToTop />
     </>
   )
