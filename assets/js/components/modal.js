@@ -78,7 +78,8 @@ const openModal = (id, card) => {
 // 4. Close the popup and give focus back to the card
 const closeModal = () => {
   modal.close();
-  if (openedFrom) openedFrom.focus();
+  const card = openedFrom && openedFrom.isConnected ? openedFrom : document.querySelector(`[data-listing-id="${currentListing.id}"]`);
+  if (card) card.focus();
 };
 
 // 5. Switch between the buttons and the offer form
@@ -180,6 +181,8 @@ const toggleSaved = () => {
   if (cardHeart) {
     cardHeart.setAttribute('aria-pressed', heartButton.getAttribute('aria-pressed'));
   }
+
+  document.dispatchEvent(new Event('savedchange'));
 };
 
 // 8. Events

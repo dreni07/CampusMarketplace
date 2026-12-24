@@ -50,6 +50,39 @@
   border: 1px solid var(--borderStrong);
 }
 
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill-active {
+  background: var(--successBg);
+  color: var(--success);
+}
+
+.pill-reserved {
+  background: var(--warningBg);
+  color: var(--accentText);
+}
+
+.pill-sold {
+  background: var(--soft);
+  color: var(--text);
+}
+
 .icon-box {
   width: var(--iconBoxSize, 40px);
   height: var(--iconBoxSize, 40px);
@@ -291,6 +324,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  margin-top: auto;
 }
 
 .dash .listing-body {
@@ -309,6 +343,10 @@
 .listing-meta-start {
   justify-content: flex-start;
   gap: 4px;
+}
+
+.listing-meta-start .listing-where::before {
+  content: "· "; /* hides with the place on mobile, so no dot is left behind */
 }
 
 .listing-seller {

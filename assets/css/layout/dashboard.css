@@ -168,6 +168,18 @@
 
 .top-avatar .avatar {
   --avatarSize: 44px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-avatar:hover .avatar {
+  transform: translateY(-1px);
+  box-shadow: var(--shadowButtonDash);
+}
+
+@media (max-width: 1180px) {
+  .top-search {
+    display: none;
+  }
 }
 
 @media (max-width: 960px) {
@@ -183,10 +195,6 @@
     padding: 20px 16px 48px;
   }
 
-  .top-search {
-    display: none;
-  }
-
   .notif {
     position: static;
   }
@@ -199,6 +207,10 @@
 }
 
 @media (max-width: 560px) {
+  .dash-top {
+    gap: 10px;
+  }
+
   .top-sub,
   .top-post {
     display: none;
@@ -212,7 +224,12 @@
   }
 
   .dash .icon-btn,
-  .notif-row {
+  .notif-row,
+  .top-avatar .avatar {
     transition: none;
+  }
+
+  .top-avatar:hover .avatar {
+    transform: none;
   }
 }

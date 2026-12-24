@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant tablet (@media (max-width: 880px));
+@custom-variant mobile (@media (max-width: 520px));
+
+@theme inline {
+    --font-heading: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+    --color-alt: #F2E7D7;
+    --color-photo: #E9E5D9;
+    --color-soft: #E9E5D9;
+    --color-borderStrong: #CFC3B0;
+    --color-tagText: #231C1C;
+    --color-onAccent: #2A1A15;
+    --color-accentText: #B13F1F;
+    --color-dark: #524646;
+    --color-onDark: #FCF2E5;
+    --color-onDarkMuted: #D8CDC1;
+    --color-navBg: #FCF2E5;
+    --color-navText: #524646;
+    --color-navHover: #B13F1F;
+    --color-offWhite: #F6F1E7;
+    --color-offWhiteAlt: #FAF6EF;
+    --color-backdrop: rgba(40, 30, 28, 0.35);
+    --color-onDarkSurface: rgba(255, 255, 255, 0.06);
+    --color-onDarkHover: rgba(255, 255, 255, 0.1);
+    --color-onDarkBorder: rgba(255, 255, 255, 0.12);
+    --color-onDarkDivider: rgba(255, 255, 255, 0.14);
+    --color-onDarkBorderStrong: rgba(255, 255, 255, 0.18);
+    --color-onDarkSubtle: rgba(255, 255, 255, 0.2);
+    --color-ringOnDark: rgba(252, 242, 229, 0.45);
+
+    --shadow-button: 0 8px 18px -10px rgba(30, 25, 20, 0.45);
+    --shadow-buttonLarge: 0 10px 22px -12px rgba(30, 25, 20, 0.45);
+    --shadow-card: 0 18px 36px -24px rgba(30, 25, 20, 0.45);
+    --shadow-fav: 0 2px 6px rgba(0, 0, 0, 0.08);
+    --shadow-stamp: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+    --shadow-stampMobile: 0 10px 22px -10px rgba(0, 0, 0, 0.5);
+    --shadow-label: 0 4px 12px -8px rgba(0, 0, 0, 0.3);
+    --shadow-photo: 0 30px 60px -30px rgba(30, 25, 20, 0.45);
+    --shadow-search: 0 10px 30px -20px rgba(30, 25, 20, 0.4);
+    --shadow-toTop: 0 12px 26px -12px rgba(0, 0, 0, 0.45);
+
+    --radius-card: 18px;
+    --radius-cardMobile: 16px;
+    --radius-panel: 28px;
+    --radius-panelMobile: 24px;
+    --radius-icon: 12px;
+}
+
+:root {
+    --background: #FCF2E5;
+    --foreground: #524646;
+    --card: #FFFAF3;
+    --card-foreground: #524646;
+    --popover: #FFFAF3;
+    --popover-foreground: #524646;
+    --primary: #EC5B38;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F2E7D7;
+    --secondary-foreground: #524646;
+    --muted: #F2E7D7;
+    --muted-foreground: #6B5F5D;
+    --accent: #F2E7D7;
+    --accent-foreground: #524646;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #EADFCE;
+    --input: #EADFCE;
+    --ring: rgba(236, 91, 56, 0.22);
+    --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground text-base/[1.6] mobile:text-[15px]/[1.55];
+  }
+  html {
+    @apply font-sans motion-safe:scroll-smooth;
+  }
+  main, section {
+    @apply scroll-mt-20;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-semibold tracking-[-0.02em] leading-[1.15] text-balance;
+  }
+  h2 {
+    @apply text-[36px] tablet:text-[26px] mobile:text-[25px];
+  }
+  p {
+    @apply text-pretty;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-4 ring-ring;
+  }
+}

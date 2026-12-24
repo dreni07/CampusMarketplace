@@ -21,4 +21,6 @@ const showSaved = () => {
   emptyState.hidden = savedItems.length > 0;
 };
 
+document.addEventListener('savedchange', showSaved);
+
 showSaved();

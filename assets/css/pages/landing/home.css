@@ -221,7 +221,7 @@
 
 .browse-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -235,6 +235,12 @@
 
 .browse-grid > :nth-child(4n + 4) {
   --revealDelay: 210ms;
+}
+
+@media (max-width: 880px) {
+  .browse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 520px) {
@@ -291,7 +297,7 @@
 
 .how-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -327,6 +333,12 @@
 
 .how-card p {
   color: var(--muted);
+}
+
+@media (max-width: 880px) {
+  .how-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 520px) {
@@ -713,6 +725,7 @@
   justify-content: space-between;
   gap: 28px;
   padding: clamp(32px, 5vw, 64px);
+  background: linear-gradient(120deg, var(--dark) 40%, var(--accentText));
 }
 
 .cta-text {
@@ -761,7 +774,7 @@
     "brand  market safety contact"
     "social market safety contact"
     "line   line   line   line"
-    "copy   copy   legal  legal";
+    "copy   copy   copy   copy";
   column-gap: 40px;
 }
 
@@ -848,18 +861,15 @@
 }
 
 .footer-links,
-.footer-copyright,
-.footer-legal {
+.footer-copyright {
   color: var(--onDarkMuted);
 }
 
-.footer-links a,
-.footer-legal a {
+.footer-links a {
   transition: color 0.2s ease;
 }
 
-.footer-links a:hover,
-.footer-legal a:hover {
+.footer-links a:hover {
   color: var(--onDark);
 }
 
@@ -871,21 +881,10 @@
   text-decoration: underline;
 }
 
-.footer-copyright,
-.footer-legal {
-  padding-top: 24px;
-  font-size: 14px;
-}
-
 .footer-copyright {
   grid-area: copy;
-}
-
-.footer-legal {
-  grid-area: legal;
-  justify-self: end;
-  display: flex;
-  gap: 20px;
+  padding-top: 24px;
+  font-size: 14px;
 }
 
 @media (max-width: 880px) {
@@ -896,7 +895,7 @@
       "social market"
       "safety contact"
       "line   line"
-      "copy   legal";
+      "copy   copy";
   }
 
   .footer-safety,
@@ -912,7 +911,7 @@
 
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "brand" "market" "safety" "contact" "line" "copy" "social" "legal";
+    grid-template-areas: "brand" "market" "safety" "contact" "line" "copy" "social";
   }
 
   .footer-grid::before {
@@ -945,8 +944,7 @@
   }
 
   .footer-copyright,
-  .footer-socials,
-  .footer-legal {
+  .footer-socials {
     justify-self: center;
     text-align: center;
   }
@@ -999,6 +997,10 @@
   background: var(--accent);
   color: var(--white);
   transform: translateY(-3px);
+}
+
+.menu-open .to-top {
+  display: none;
 }
 
 @media (max-width: 520px) {

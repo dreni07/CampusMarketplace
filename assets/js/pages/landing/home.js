@@ -13,6 +13,15 @@ $heroSearch.on('submit', (event) => {
   window.location.href = `dashboard/browse.html?q=${encodeURIComponent(searchText)}`;
 });
 
+const getSavedIds = () => loadFromStorage('saved') || [];
+
+const toggleSaved = (id, heart) => {
+  const savedIds = getSavedIds();
+  const newIds = savedIds.includes(id) ? savedIds.filter((savedId) => savedId !== id) : [...savedIds, id];
+  saveToStorage('saved', newIds);
+  heart.setAttribute('aria-pressed', String(newIds.includes(id)));
+};
+
 const listingCard = (item) => {
   const card = document.querySelector('#listing-card').content.cloneNode(true);
   const photo = card.querySelector('.listing-photo');
@@ -22,7 +31,10 @@ const listingCard = (item) => {
   photo.alt = item.alt;
   link.href = `listing.html?id=${item.id}`;
   link.textContent = item.title;
-  card.querySelector('.fav').setAttribute('aria-label', `Save ${item.title} to favorites`);
+  const heart = card.querySelector('.fav');
+  heart.setAttribute('aria-label', `Save ${item.title} to favorites`);
+  heart.setAttribute('aria-pressed', String(getSavedIds().includes(item.id)));
+  heart.addEventListener('click', () => toggleSaved(item.id, heart));
   card.querySelector('.listing-cat').textContent = item.cat;
   card.querySelector('.listing-time').textContent = timeAgo(item.posted);
   card.querySelector('.badge-cond').textContent = item.cond;
@@ -37,6 +49,10 @@ const listingCard = (item) => {
 
   return card;
 };
+
+document.querySelector('.hero-search-mobile').addEventListener('click', () => {
+  window.location.href = 'dashboard/browse.html#market-search';
+});
 
 const freshListings = loadFromStorage('listings')
   .sort((a, b) => b.posted - a.posted)
