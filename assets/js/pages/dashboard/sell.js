@@ -1,267 +1,143 @@
-const LISTINGS_KEY = 'campusswap_listings';
-const FLASH_KEY = 'campusswap_flash';
-
-const form = document.getElementById('sell-form');
-const titleInput = document.getElementById('item-title');
-const titleError = document.getElementById('title-error');
-const priceInput = document.getElementById('item-price');
-const priceError = document.getElementById('price-error');
-const descriptionInput = document.getElementById('item-description');
-
-const categoryGroup = document.getElementById('category-group');
-const conditionGroup = document.getElementById('condition-group');
-const spotGroup = document.getElementById('spot-group');
-const swapSwitch = document.getElementById('swap-switch');
-const clearBtn = document.getElementById('clear-btn');
-
-const addPhotoBtn = document.getElementById('add-photo-btn');
-const photoInput = document.getElementById('photo-input');
-const photoSlots = Array.from(document.querySelectorAll('.photo-slot'));
-
-const previewThumb = document.getElementById('preview-thumb');
-const defaultThumbHTML = previewThumb.innerHTML;
-const previewCategory = document.getElementById('preview-category');
-const previewTitle = document.getElementById('preview-title');
-const previewCondition = document.getElementById('preview-condition');
-const previewSwap = document.getElementById('preview-swap');
-const previewPrice = document.getElementById('preview-price');
-const previewSpot = document.getElementById('preview-spot');
-const toastEl = document.getElementById('sell-toast');
-
-const state = {
-  category: 'Books',
-  condition: 'Good',
-  meetingSpot: 'Main library',
-  openToSwaps: true,
-  photos: [],
+const CATEGORY_ICONS = {
+  Books: 'book-open',
+  Notes: 'notebook-text',
+  Electronics: 'laptop',
+  Furniture: 'armchair',
+  'Dorm essentials': 'lamp-desk',
+  Clothing: 'shirt',
+  Sports: 'bike',
 };
 
-function setFieldError(input, errorEl, message) {
-  if (message) {
-    input.setAttribute('aria-invalid', 'true');
-    input.classList.add('is-invalid');
-    errorEl.textContent = message;
-    errorEl.hidden = false;
-  } else {
-    input.setAttribute('aria-invalid', 'false');
-    input.classList.remove('is-invalid');
-    errorEl.textContent = '';
-    errorEl.hidden = true;
-  }
-}
+const form = document.querySelector('.sell-form');
+const titleInput = document.querySelector('#sell-title');
+const priceInput = document.querySelector('#sell-price');
+const photoInput = document.querySelector('#sell-photos');
+const photoSlots = document.querySelectorAll('.photo-slot img');
+const choiceGroups = document.querySelectorAll('[data-choice]');
+const swapSwitch = document.querySelector('.swap-row .switch-btn');
+const preview = document.querySelector('.sell-preview');
+const previewPhoto = preview.querySelector('.listing-photo');
+const previewIcon = preview.querySelector('.listing-no-photo');
+const startChoices = [...form.querySelectorAll('[aria-pressed="true"]')];
 
-function selectOption(groupEl, selector, targetBtn) {
-  const buttons = groupEl.querySelectorAll(selector);
-  buttons.forEach((btn) => {
-    const active = btn === targetBtn;
-    btn.classList.toggle('is-selected', active);
-    btn.setAttribute('aria-pressed', String(active));
+const chosen = (name) => form.querySelector(`[data-choice="${name}"] [aria-pressed="true"]`).value;
+const isSwapOn = () => swapSwitch.getAttribute('aria-checked') === 'true';
+
+const setPreviewText = (selector, text) => {
+  preview.querySelector(selector).textContent = text;
+};
+
+const updatePreview = () => {
+  const price = priceInput.value.trim();
+
+  setPreviewText('.listing-cat', chosen('cat'));
+  setPreviewText('.listing-title', titleInput.value.trim() || 'Your item title');
+  setPreviewText('.badge-cond', chosen('cond'));
+  setPreviewText('.listing-price', priceError(price) ? '€ —' : formatPrice(Number(price)));
+  setPreviewText('.listing-where', chosen('where'));
+  preview.querySelector('.badge-swap').hidden = !isSwapOn();
+  previewIcon.className = `icon-${CATEGORY_ICONS[chosen('cat')]} listing-no-photo`;
+};
+
+const showError = (input, message) => {
+  const field = input.closest('.field');
+  const error = field.querySelector('.msg-error');
+
+  field.classList.toggle('is-error', message !== '');
+  input.setAttribute('aria-invalid', String(message !== ''));
+  error.querySelector('span').textContent = message;
+  error.hidden = message === '';
+};
+
+const errorFor = (input) => (input === titleInput ? listingTitleError : priceError)(input.value.trim());
+
+const choose = (group, button) => {
+  group.querySelectorAll('button').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+};
+
+const showPhotos = (urls) => {
+  photoSlots.forEach((img, index) => {
+    img.hidden = !urls[index];
+    if (urls[index]) img.src = urls[index];
   });
-}
+  previewPhoto.hidden = urls.length === 0;
+  previewIcon.hidden = urls.length > 0;
+  if (urls.length) previewPhoto.src = urls[0];
+};
 
-function renderPhotos() {
-  photoSlots.forEach((slot, index) => {
-    slot.innerHTML = '';
-    if (state.photos[index]) {
-      const img = document.createElement('img');
-      img.src = state.photos[index];
-      img.alt = `Uploaded photo ${index + 1}`;
-      slot.appendChild(img);
-    }
-  });
-
-  if (state.photos.length > 0) {
-    previewThumb.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = state.photos[0];
-    img.alt = 'Listing preview photo';
-    previewThumb.appendChild(img);
-  } else {
-    previewThumb.innerHTML = defaultThumbHTML;
-  }
-}
-
-function updatePreview() {
-  const titleVal = titleInput.value.trim();
-  const priceRaw = priceInput.value.trim();
-
-  previewCategory.textContent = state.category;
-  previewCondition.textContent = state.condition;
-  previewSpot.textContent = state.meetingSpot;
-  previewSwap.hidden = !state.openToSwaps;
-  previewTitle.textContent = titleVal || 'Your item title';
-
-  if (priceRaw !== '' && !Number.isNaN(Number(priceRaw)) && Number(priceRaw) >= 0) {
-    const numericPrice = Number(priceRaw);
-    previewPrice.textContent = numericPrice === 0 ? '€0 · Free' : `€${numericPrice}`;
-  } else {
-    previewPrice.textContent = '€ —';
-  }
-}
-
-function validateForm() {
-  let valid = true;
-  const titleVal = titleInput.value.trim();
-  const priceRaw = priceInput.value.trim();
-  const priceNum = Number(priceRaw);
-
-  if (!titleVal) {
-    setFieldError(titleInput, titleError, 'Add a short title so students can find it');
-    valid = false;
-  } else {
-    setFieldError(titleInput, titleError, '');
-  }
-
-  if (priceRaw === '' || Number.isNaN(priceNum) || priceNum < 0) {
-    setFieldError(priceInput, priceError, 'Set a price (0 for free)');
-    valid = false;
-  } else {
-    setFieldError(priceInput, priceError, '');
-  }
-
-  if (!valid) {
-    if (!titleVal) {
-      titleInput.focus();
-    } else {
-      priceInput.focus();
-    }
-  }
-
-  return valid;
-}
-
-function getStoredListings() {
-  try {
-    const raw = localStorage.getItem(LISTINGS_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function clearForm() {
+const clearForm = () => {
   form.reset();
-  setFieldError(titleInput, titleError, '');
-  setFieldError(priceInput, priceError, '');
-
-  state.category = 'Books';
-  state.condition = 'Good';
-  state.meetingSpot = 'Main library';
-  state.openToSwaps = true;
-  state.photos = [];
-
-  selectOption(categoryGroup, '.chip', categoryGroup.querySelector('[data-value="Books"]'));
-  selectOption(conditionGroup, '.segment-btn', conditionGroup.querySelector('[data-value="Good"]'));
-  selectOption(spotGroup, '.chip', spotGroup.querySelector('[data-value="Main library"]'));
+  choiceGroups.forEach((group) => choose(group, startChoices.find((option) => group.contains(option))));
   swapSwitch.setAttribute('aria-checked', 'true');
-
-  renderPhotos();
+  showError(titleInput, '');
+  showError(priceInput, '');
+  showPhotos([]);
   updatePreview();
-}
+};
 
-categoryGroup.addEventListener('click', (event) => {
-  const btn = event.target.closest('.chip');
-  if (!btn) return;
-  state.category = btn.dataset.value;
-  selectOption(categoryGroup, '.chip', btn);
-  updatePreview();
+[titleInput, priceInput].forEach((input) => {
+  input.addEventListener('input', () => {
+    if (input.getAttribute('aria-invalid') === 'true') showError(input, errorFor(input));
+    updatePreview();
+  });
 });
 
-conditionGroup.addEventListener('click', (event) => {
-  const btn = event.target.closest('.segment-btn');
-  if (!btn) return;
-  state.condition = btn.dataset.value;
-  selectOption(conditionGroup, '.segment-btn', btn);
-  updatePreview();
-});
-
-spotGroup.addEventListener('click', (event) => {
-  const btn = event.target.closest('.chip');
-  if (!btn) return;
-  state.meetingSpot = btn.dataset.value;
-  selectOption(spotGroup, '.chip', btn);
-  updatePreview();
+choiceGroups.forEach((group) => {
+  group.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    choose(group, button);
+    updatePreview();
+  });
 });
 
 swapSwitch.addEventListener('click', () => {
-  state.openToSwaps = !state.openToSwaps;
-  swapSwitch.setAttribute('aria-checked', String(state.openToSwaps));
+  swapSwitch.setAttribute('aria-checked', String(!isSwapOn()));
   updatePreview();
 });
 
-titleInput.addEventListener('input', () => {
-  if (titleInput.getAttribute('aria-invalid') === 'true' && titleInput.value.trim()) {
-    setFieldError(titleInput, titleError, '');
-  }
-  updatePreview();
-});
-
-priceInput.addEventListener('input', () => {
-  const val = priceInput.value.trim();
-  if (priceInput.getAttribute('aria-invalid') === 'true' && val !== '' && !Number.isNaN(Number(val)) && Number(val) >= 0) {
-    setFieldError(priceInput, priceError, '');
-  }
-  updatePreview();
-});
-
-addPhotoBtn.addEventListener('click', () => {
-  photoInput.click();
-});
-
+// photos are only shown, never saved: big images would fill the browser's storage
 photoInput.addEventListener('change', () => {
-  const files = Array.from(photoInput.files || []).slice(0, 3);
-  state.photos = [];
-  files.forEach((file) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (state.photos.length < 3) {
-        state.photos.push(reader.result);
-        renderPhotos();
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-  photoInput.value = '';
+  showPhotos([...photoInput.files].slice(0, 3).map((file) => URL.createObjectURL(file)));
 });
 
-clearBtn.addEventListener('click', () => {
+document.querySelector('.sell-clear').addEventListener('click', () => {
   clearForm();
   titleInput.focus();
 });
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!validateForm()) return;
+  const title = titleInput.value.trim();
+  const price = priceInput.value.trim();
+  const titleMessage = listingTitleError(title);
+  const priceMessage = priceError(price);
 
-  const newListing = {
+  showError(titleInput, titleMessage);
+  showError(priceInput, priceMessage);
+  if (titleMessage || priceMessage) {
+    (titleMessage ? titleInput : priceInput).focus();
+    return;
+  }
+
+  const myListings = loadFromStorage('myListings');
+  myListings.unshift({
     id: Date.now(),
-    title: titleInput.value.trim(),
-    category: state.category,
-    condition: state.condition,
-    price: Number(priceInput.value.trim()),
-    meetingSpot: state.meetingSpot,
-    description: descriptionInput.value.trim(),
-    openToSwaps: state.openToSwaps,
-    photos: state.photos,
+    title,
+    price: Number(price),
+    cond: chosen('cond'),
+    cat: chosen('cat'),
+    icon: CATEGORY_ICONS[chosen('cat')],
     status: 'Active',
     views: 0,
-    createdAt: new Date().toISOString(),
-  };
-
-  const listings = getStoredListings();
-  listings.unshift(newListing);
-  localStorage.setItem(LISTINGS_KEY, JSON.stringify(listings));
-  localStorage.setItem(FLASH_KEY, 'Your listing is live on CampusSwap');
+    saves: 0,
+    posted: Date.now(),
+  });
+  saveToStorage('myListings', myListings);
+  saveToStorage('toastAfterLoad', 'Your listing is live on CampusSwap');
 
   clearForm();
-
-  toastEl.textContent = 'Your listing is live on CampusSwap';
-  toastEl.hidden = false;
-
-  setTimeout(() => {
-    window.location.href = 'listings.html';
-  }, 900);
+  window.location.href = 'my-listings.html';
 });
 
 updatePreview();

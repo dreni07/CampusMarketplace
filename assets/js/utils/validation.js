@@ -49,3 +49,7 @@ const passwordStrength = (password) => {
 
   return Math.max(checks.filter(Boolean).length, 1);
 };
+
+const listingTitleError = (title) => (title ? '' : 'Add a short title so students can find it');
+
+const priceError = (price) => (price !== '' && Number(price) >= 0 ? '' : 'Set a price (0 for free)');
