@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post an item · CampusSwap</title>
+  <meta name="description" content="Post something you no longer need on CampusSwap so other students can buy it or offer a swap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.52.0/font/lucide.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/pages/dashboard/sell.css">
+</head>
+<body class="dash">
+  <div class="dash-shell">
+    <aside class="side" id="side" aria-label="Dashboard navigation">
+      <div class="side-head">
+        <a class="logo" href="../index.html" aria-label="CampusSwap home">
+          <span class="logo-mark"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.3A8 8 0 0 1 19.5 9.3M20.3 6.4L19.5 9.3L17.1 7.5M19.5 14.7A8 8 0 0 1 4.5 14.7M3.7 17.6L4.5 14.7L6.9 16.5"></path><path d="M12 8.4L16 10.4L12 12.4L8 10.4Z" fill="currentColor" stroke-width="1.4"></path><path d="M9.9 11.5v1.9c0 .8 1 1.4 2.1 1.4s2.1-.6 2.1-1.4v-1.9" stroke-width="1.6"></path></svg></span>
+          <span class="logo-name">Campus<span>Swap</span></span>
+        </a>
+        <button class="icon-btn side-close" type="button" aria-label="Close navigation">
+          <i class="icon-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main">
+        <p class="nav-label" id="nav-marketplace">Marketplace</p>
+        <ul aria-labelledby="nav-marketplace">
+          <li><a class="nav-link" href="index.html"><i class="icon-layout-grid" aria-hidden="true"></i>Overview</a></li>
+          <li><a class="nav-link" href="browse.html"><i class="icon-shopping-bag" aria-hidden="true"></i>Marketplace</a></li>
+          <li><a class="nav-link" href="sell.html" aria-current="page"><i class="icon-plus" aria-hidden="true"></i>Post an item</a></li>
+          <li><a class="nav-link" href="swaps.html"><i class="icon-arrow-left-right" aria-hidden="true"></i>Swaps<span class="nav-count" hidden></span></a></li>
+        </ul>
+        <p class="nav-label" id="nav-account">Account</p>
+        <ul aria-labelledby="nav-account">
+          <li><a class="nav-link" href="my-listings.html"><i class="icon-tag" aria-hidden="true"></i>My listings</a></li>
+          <li><a class="nav-link" href="saved.html"><i class="icon-heart" aria-hidden="true"></i>Saved</a></li>
+          <li><a class="nav-link" href="profile.html"><i class="icon-user" aria-hidden="true"></i>Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="side-foot">
+        <div class="panel-dark sell-card">
+          <p class="sell-card-title">Got something to sell?</p>
+          <p class="sell-card-text">Posting takes about a minute.</p>
+          <a class="btn btn-p btn-sm" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a>
+        </div>
+        <div class="side-user">
+          <span class="avatar avatar-accent" aria-hidden="true">AK</span>
+          <p class="side-user-info"><strong>Arta Krasniqi</strong><span>Computer Science</span></p>
+          <a class="icon-btn side-logout" href="../index.html" aria-label="Log out"><i class="icon-log-out" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="side-backdrop" hidden></div>
+
+    <div class="dash-main">
+      <header class="dash-top">
+        <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+          <i class="icon-menu" aria-hidden="true"></i>
+        </button>
+        <div class="top-title">
+          <h1>Post an item</h1>
+          <p class="top-sub">Sell or swap something you no longer need</p>
+        </div>
+        <form class="searchbox top-search" action="browse.html" role="search">
+          <i class="icon-search" aria-hidden="true"></i>
+          <label class="sr" for="top-search">Search the marketplace</label>
+          <input id="top-search" type="search" name="q" placeholder="Search the marketplace…">
+        </form>
+        <div class="notif">
+          <button class="icon-btn notif-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-drop">
+            <i class="icon-bell" aria-hidden="true"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="notif-drop" id="notif-drop" role="dialog" aria-labelledby="notif-title" hidden>
+            <div class="notif-head">
+              <p class="notif-title" id="notif-title">Notifications</p>
+              <button class="btn btn-ghost btn-sm notif-read" type="button">Mark all read</button>
+            </div>
+            <ul class="notif-list"></ul>
+          </div>
+        </div>
+        <a class="btn btn-p top-post" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a>
+        <a class="top-avatar" href="profile.html" aria-label="Your profile"><span class="avatar avatar-accent">AK</span></a>
+      </header>
+
+      <main class="dash-content sell">
+        <section class="sell-panel" aria-labelledby="sell-heading">
+          <div class="sell-head">
+            <h2 id="sell-heading">Item details</h2>
+            <p class="sell-lead">Clear photos and an honest condition sell fastest.</p>
+          </div>
+
+          <form class="sell-form" novalidate>
+            <div class="field">
+              <p class="field-label">Photos</p>
+              <div class="photo-grid">
+                <input class="sr" id="sell-photos" type="file" accept="image/*" multiple>
+                <label class="photo-add" for="sell-photos"><i class="icon-camera" aria-hidden="true"></i>Add photo</label>
+                <div class="photo-slot"><img alt="Your photo 1" hidden></div>
+                <div class="photo-slot"><img alt="Your photo 2" hidden></div>
+                <div class="photo-slot"><img alt="Your photo 3" hidden></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sell-title">Title</label>
+              <input class="input" id="sell-title" name="title" type="text" maxlength="80" placeholder="e.g. Organic Chemistry textbook, 3rd edition" aria-describedby="title-error">
+              <p class="msg msg-error" id="title-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+            </div>
+
+            <fieldset class="sell-choice" data-choice="cat">
+              <legend>Category</legend>
+              <div class="chip-list">
+                <button class="chip" type="button" value="Books" aria-pressed="true">Books</button>
+                <button class="chip" type="button" value="Notes" aria-pressed="false">Notes</button>
+                <button class="chip" type="button" value="Electronics" aria-pressed="false">Electronics</button>
+                <button class="chip" type="button" value="Furniture" aria-pressed="false">Furniture</button>
+                <button class="chip" type="button" value="Dorm essentials" aria-pressed="false">Dorm essentials</button>
+                <button class="chip" type="button" value="Clothing" aria-pressed="false">Clothing</button>
+                <button class="chip" type="button" value="Sports" aria-pressed="false">Sports</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="sell-choice" data-choice="cond">
+              <legend>Condition</legend>
+              <div class="segmented">
+                <button class="segment" type="button" value="New" aria-pressed="false">New</button>
+                <button class="segment" type="button" value="Like new" aria-pressed="false">Like new</button>
+                <button class="segment" type="button" value="Good" aria-pressed="true">Good</button>
+                <button class="segment" type="button" value="Used" aria-pressed="false">Used</button>
+              </div>
+            </fieldset>
+
+            <div class="price-spot">
+              <div class="field">
+                <label for="sell-price">Price (€)</label>
+                <input class="input" id="sell-price" name="price" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 12" aria-describedby="price-error">
+                <p class="msg msg-error" id="price-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+              </div>
+
+              <fieldset class="sell-choice" data-choice="where">
+                <legend>Meeting spot</legend>
+                <div class="chip-list">
+                  <button class="chip" type="button" value="Main library" aria-pressed="true">Main library</button>
+                  <button class="chip" type="button" value="Student union" aria-pressed="false">Student union</button>
+                  <button class="chip" type="button" value="Engineering" aria-pressed="false">Engineering</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="field">
+              <label for="sell-description">Description</label>
+              <textarea class="input" id="sell-description" name="description" rows="4" placeholder="Condition details, edition, what’s included…"></textarea>
+            </div>
+
+            <div class="swap-row">
+              <span class="icon-box swap-icon"><i class="icon-arrow-left-right" aria-hidden="true"></i></span>
+              <span class="swap-text">
+                <strong id="swap-label">Open to swaps</strong>
+                <span id="swap-sub">Let students offer an item instead of cash</span>
+              </span>
+              <button class="switch-btn" type="button" role="switch" aria-checked="true" aria-labelledby="swap-label" aria-describedby="swap-sub">
+                <span class="switch" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="sell-actions">
+              <button class="btn btn-s sell-clear" type="button">Clear</button>
+              <button class="btn btn-p" type="submit"><i class="icon-plus" aria-hidden="true"></i>Publish listing</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="sell-side" aria-labelledby="preview-label">
+          <p class="preview-label" id="preview-label">Live preview</p>
+          <article class="card listing sell-preview">
+            <div class="listing-media">
+              <img class="listing-photo" alt="Preview of your first photo" hidden>
+              <i class="icon-book-open listing-no-photo" aria-hidden="true"></i>
+            </div>
+            <div class="listing-body">
+              <div class="listing-meta"><span class="listing-cat">Books</span><span class="listing-time">Just now</span></div>
+              <h3 class="listing-title">Your item title</h3>
+              <div class="listing-badges">
+                <span class="badge badge-cond">Good</span>
+                <span class="badge badge-outline badge-swap"><i class="icon-arrow-left-right" aria-hidden="true"></i>Swap</span>
+              </div>
+              <div class="listing-foot">
+                <span class="listing-price">€ —</span>
+                <span class="listing-where">Main library</span>
+              </div>
+            </div>
+          </article>
+
+          <section class="card sell-tips" aria-labelledby="tips-title">
+            <h3 id="tips-title">Tips for a quick sale</h3>
+            <ul>
+              <li><i class="icon-check" aria-hidden="true"></i>Mention the course or edition for books and notes</li>
+              <li><i class="icon-check" aria-hidden="true"></i>Price 40–60% below new for used items</li>
+              <li><i class="icon-check" aria-hidden="true"></i>Turn on swaps to reach more students</li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" role="status"></div>
+
+  <template id="activity-row">
+    <li>
+      <a class="notif-row" href="">
+        <span class="icon-box notif-icon"><i aria-hidden="true"></i></span>
+        <span class="notif-text">
+          <span class="notif-what"></span>
+          <span class="notif-time"></span>
+        </span>
+      </a>
+    </li>
+  </template>
+
+  <template id="toast-template">
+    <div class="toast">
+      <span class="icon-box icon-box-round toast-check"><i class="icon-check" aria-hidden="true"></i></span>
+      <span class="toast-text"></span>
+    </div>
+  </template>
+
+  <script src="../assets/js/utils/format.js"></script>
+  <script src="../assets/js/utils/storage.js"></script>
+  <script src="../assets/js/utils/auth.js"></script>
+  <script src="../assets/js/data/listings.js"></script>
+  <script src="../assets/js/data/users.js"></script>
+  <script src="../assets/js/components/toast.js"></script>
+  <script src="../assets/js/components/sidebar.js"></script>
+  <script src="../assets/js/utils/validation.js"></script>
+  <script src="../assets/js/pages/dashboard/sell.js"></script>
+</body>
+</html>
