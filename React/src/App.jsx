@@ -1,6 +1,7 @@
 import BackToTop from "@/sections/BackToTop"
 import Footer from "@/sections/Footer"
 import FreshOnCampus from "@/sections/FreshOnCampus"
+import Hero from "@/sections/Hero"
 import HowItWorks from "@/sections/HowItWorks"
 import Navbar from "@/sections/Navbar"
 import SellCta from "@/sections/SellCta"
@@ -11,6 +12,7 @@ function App() {
     <>
       <Navbar />
       <main id="top">
+        <Hero />
         <FreshOnCampus />
         <HowItWorks />
         <SwapHighlight />
