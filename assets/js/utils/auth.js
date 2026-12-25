@@ -8,4 +8,6 @@ const registerUser = (user) => {
   saveToStorage(USERS_KEY, [...others, user]);
 };
 
+const startSession = (session) => saveToStorage(SESSION_KEY, session);
+
 const endSession = () => removeFromStorage(SESSION_KEY);
