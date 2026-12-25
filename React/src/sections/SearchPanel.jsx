@@ -32,7 +32,7 @@ function SearchPanel({ open, onOpenChange, search, onSearch, results, recentSear
             <Search size={18} className="shrink-0 text-muted-foreground" aria-hidden="true" />
             <Input
               id="panel-search"
-              type="search"
+              type="text"
               className="h-11 text-base"
               placeholder="Search listings"
               autoComplete="off"

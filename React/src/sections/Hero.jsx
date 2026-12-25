@@ -54,7 +54,7 @@ function Hero() {
           For students, by students · free to post
         </Badge>
 
-        <h1 id="hero-title" className="max-w-[22ch] text-[clamp(2rem,5.4vw,3.65rem)] leading-[1.08] font-bold tracking-[-0.035em] mobile:max-w-none mobile:text-[clamp(1.85rem,9vw,2.4rem)]">
+        <h1 id="hero-title" className="max-w-[22ch] text-[58px] leading-[1.08] font-bold tracking-[-0.035em] tablet:text-[40px] mobile:max-w-none mobile:text-[34px]">
           Find what you need for the semester, from students on your campus.
         </h1>
 
@@ -74,7 +74,7 @@ function Hero() {
           <Search size={18} className="shrink-0 text-muted-foreground" aria-hidden="true" />
           <Input
             id="hero-search"
-            type="search"
+            type="text"
             className="flex-1 px-2 py-3"
             placeholder='Try "TI-84", "mini fridge" or "Calculus notes"'
             autoComplete="off"
