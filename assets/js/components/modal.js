@@ -1,9 +1,3 @@
-// ========================================
-// Listing details popup (issue #31)
-// Any element with data-listing-id="3" opens the popup for listing 3.
-// ========================================
-
-// 1. Find the parts of the popup
 const modal = document.querySelector('.modal');
 const modalImg = document.querySelector('.modal-img');
 const modalNoPhoto = document.querySelector('.modal-no-photo');
@@ -27,17 +21,14 @@ const cashInput = document.querySelector('#offer-cash');
 const backButton = document.querySelector('.offer-back');
 const sendButton = document.querySelector('.offer-send');
 
-// 2. Remember which listing is open and which card opened it
 let currentListing = null;
 let openedFrom = null;
 
-// 3. Fill the popup with one listing and open it
 const openModal = (id, card) => {
   const listings = loadFromStorage('listings');
-  currentListing = listings.find((item) => item.id === id);   // find() gives the listing with this id
+  currentListing = listings.find((item) => item.id === id);
   openedFrom = card;
 
-  // Photo (some listings have no photo, then we show an icon)
   if (currentListing.image) {
     modalImg.src = '../' + LISTING_PHOTO_DIR + currentListing.image;
     modalImg.alt = currentListing.alt;
@@ -48,7 +39,6 @@ const openModal = (id, card) => {
     modalNoPhoto.hidden = false;
   }
 
-  // Texts
   modalMeta.textContent = `${currentListing.cat} · ${timeAgo(currentListing.posted)} · ${currentListing.views} views`;
   modalTitle.textContent = currentListing.title;
   modalPrice.textContent = formatPrice(currentListing.price);
@@ -59,41 +49,34 @@ const openModal = (id, card) => {
   modalSellerSub.textContent = `${currentListing.faculty} · ★ ${currentListing.rating}`;
   modalWhere.textContent = currentListing.where;
 
-  // The swap tag and the "Offer a swap" button only show for swap items that aren't sold
   const canSwap = currentListing.swap && !currentListing.sold;
   modalSwapTag.hidden = !currentListing.swap;
   offerButton.hidden = !canSwap;
 
-  // The heart: is this listing in the saved list?
   const saved = loadFromStorage('saved') || [];
   heartButton.setAttribute('aria-pressed', String(saved.includes(currentListing.id)));
 
-  // Always start with the buttons, not the offer form
   showButtons();
 
-  modal.showModal();     // opens the <dialog> and moves focus into it
+  modal.showModal();
   closeButton.focus();
 };
 
-// 4. Close the popup and give focus back to the card
 const closeModal = () => {
   modal.close();
   const card = openedFrom && openedFrom.isConnected ? openedFrom : document.querySelector(`[data-listing-id="${currentListing.id}"]`);
   if (card) card.focus();
 };
 
-// 5. Switch between the buttons and the offer form
 const showButtons = () => {
   modalButtons.hidden = false;
   offerForm.hidden = true;
 };
 
 const showOfferForm = () => {
-  // filter() keeps only your items that aren't sold
   const myListings = loadFromStorage('myListings');
   const myItems = myListings.filter((item) => item.status !== 'Sold');
 
-  // One radio button with a label for each item. The first one is already chosen.
   offerList.innerHTML = '';
   myItems.forEach((item, index) => {
     offerList.innerHTML += `
@@ -104,7 +87,6 @@ const showOfferForm = () => {
       </label>`;
   });
 
-  // No unsold items: show a short message instead of the radio buttons
   const nothingToOffer = myItems.length === 0;
   if (nothingToOffer) {
     offerList.innerHTML = '<p class="offer-none">All your items are sold, so there is nothing to offer yet. Post an item first.</p>';
@@ -123,18 +105,14 @@ const showOfferForm = () => {
   }
 };
 
-// 6. Send the swap offer
 const sendOffer = (event) => {
-  event.preventDefault();   // stop the form from reloading the page
+  event.preventDefault();
 
-  // Which of your items is chosen?
   const chosenId = Number(offerForm.querySelector('input[name="my-item"]:checked').value);
   const myItem = loadFromStorage('myListings').find((item) => item.id === chosenId);
 
-  // Number() turns the text in the cash box into a number (empty box = 0)
   const cash = Number(cashInput.value);
 
-  // The new offer, in the same shape as the sample swap offers
   const offer = {
     id: Date.now(),
     direction: 'sent',
@@ -150,33 +128,29 @@ const sendOffer = (event) => {
     note: ''
   };
 
-  // Add it to the swap offers in localStorage
   const offers = loadFromStorage('swapOffers');
-  offers.unshift(offer);                      // unshift() puts it first in the list
+  offers.unshift(offer);
   saveToStorage('swapOffers', offers);
 
-  // Save the message, so the Swaps page shows it after it opens
   saveToStorage('toastAfterLoad', `Swap offer sent to ${currentListing.seller}`);
 
   modal.close();
-  window.location.href = 'swaps.html?tab=sent';   // open Swaps on the Sent tab
+  window.location.href = 'swaps.html?tab=sent';
 };
 
-// 7. Save or unsave the listing with the heart
 const toggleSaved = () => {
   let saved = loadFromStorage('saved') || [];
 
   if (saved.includes(currentListing.id)) {
-    saved = saved.filter((id) => id !== currentListing.id);   // remove it
+    saved = saved.filter((id) => id !== currentListing.id);
     heartButton.setAttribute('aria-pressed', 'false');
   } else {
-    saved.push(currentListing.id);                             // add it
+    saved.push(currentListing.id);
     heartButton.setAttribute('aria-pressed', 'true');
   }
 
   saveToStorage('saved', saved);
 
-  // Keep the heart on the card the same as the heart in the popup
   const cardHeart = openedFrom ? openedFrom.closest('.listing')?.querySelector('.fav') : null;
   if (cardHeart) {
     cardHeart.setAttribute('aria-pressed', heartButton.getAttribute('aria-pressed'));
@@ -185,15 +159,12 @@ const toggleSaved = () => {
   document.dispatchEvent(new Event('savedchange'));
 };
 
-// 8. Events
-// Only when the page has the popup (pages without it skip all of this)
 if (modal) {
-  // Clicking any card with data-listing-id opens the popup
   document.addEventListener('click', (event) => {
     const card = event.target.closest('[data-listing-id]');
     if (!card) return;
 
-    event.preventDefault();   // if the card is a link, don't leave the page
+    event.preventDefault();
     openModal(Number(card.dataset.listingId), card);
   });
 
@@ -206,15 +177,13 @@ if (modal) {
   heartButton.addEventListener('click', toggleSaved);
   offerForm.addEventListener('submit', sendOffer);
 
-  // A click on the dark background closes it (the backdrop counts as the <dialog> itself)
   modal.addEventListener('click', (event) => {
     if (event.target === modal) closeModal();
   });
 
-  // Escape closes it
   modal.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      event.preventDefault();   // we close it ourselves, so focus goes back to the card
+      event.preventDefault();
       closeModal();
     }
   });

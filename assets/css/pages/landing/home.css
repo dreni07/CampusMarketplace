@@ -497,17 +497,10 @@
   }
 }
 
-/* ---------- CampusSwap in numbers ---------- */
-
 .stats {
   padding: 0 0 20px;
 }
 
-/*
-  The panel has three parts placed with grid areas:
-  the text, the "What students trade most" bar and the stat cards.
-  On desktop the cards sit to the right of the other two.
-*/
 .stats-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -528,8 +521,6 @@
   gap: 18px;
 }
 
-/* ---------- What students trade most ---------- */
-
 .stats-trade {
   grid-area: trade;
   align-self: start;
@@ -545,7 +536,6 @@
   letter-spacing: normal;
 }
 
-/* Each part's flex value is set from its percentage in home.js */
 .trade-bar {
   display: flex;
   gap: 4px;
@@ -576,7 +566,6 @@
   border-radius: 3px;
 }
 
-/* The bar parts and the legend squares get the same color in the same order */
 .trade-part:nth-child(1),
 .trade-legend li:nth-child(1) .trade-swatch {
   background: var(--accent);
@@ -601,8 +590,6 @@
   font-size: 12px;
   color: var(--onDarkMuted);
 }
-
-/* ---------- Stat cards ---------- */
 
 .stats-cards {
   grid-area: cards;
@@ -649,8 +636,6 @@
   color: var(--onDarkMuted);
 }
 
-/* ---------- Tablet: everything in one column ---------- */
-
 @media (max-width: 880px) {
   .stats-panel {
     grid-template-columns: 1fr;
@@ -660,8 +645,6 @@
       "cards";
   }
 }
-
-/* ---------- Mobile: the cards come before the bar ---------- */
 
 @media (max-width: 520px) {
   .stats {
