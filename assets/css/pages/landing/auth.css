@@ -190,6 +190,7 @@
   padding: 56px;
   border-radius: 32px;
   overflow: hidden;
+  background: linear-gradient(225deg, var(--accentText), var(--dark) 45%);
   animation: side-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 

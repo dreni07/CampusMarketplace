@@ -94,7 +94,7 @@
   padding: 0 7px;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--white);
+  color: var(--onAccent);
   font-size: 12px;
   font-weight: 700;
 }

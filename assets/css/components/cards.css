@@ -124,7 +124,7 @@
 
 .avatar-accent {
   background: var(--accent);
-  color: var(--white);
+  color: var(--onAccent);
 }
 
 .listing {
