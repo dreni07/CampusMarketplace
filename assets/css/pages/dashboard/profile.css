@@ -287,7 +287,8 @@
 }
 
 .spot-chip[aria-pressed="true"]:hover {
-  background: var(--text);
+  border-color: var(--muted);
+  background: var(--muted);
 }
 
 @media (max-width: 1180px) {
