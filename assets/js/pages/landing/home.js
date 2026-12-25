@@ -61,6 +61,9 @@ const freshListings = loadFromStorage('listings')
 const browseGrid = document.querySelector('.browse-grid');
 freshListings.forEach((item) => browseGrid.append(listingCard(item)));
 
+// ---------- CampusSwap in numbers ----------
+
+// icon is the name of a Lucide icon
 const STATS = [
   { icon: 'package', value: 4200, prefix: '', suffix: '+', label: 'items listed', note: '+310 new this month', trend: '↑ 12%' },
   { icon: 'users', value: 1850, prefix: '', suffix: '', label: 'active students', note: 'from 14 faculties', trend: '↑ 8%' },
@@ -68,6 +71,7 @@ const STATS = [
   { icon: 'arrow-left-right', value: 640, prefix: '', suffix: '', label: 'swaps completed', note: 'no cash needed', trend: '↑ 24%' }
 ];
 
+// shortLabel is used in the one-line legend on mobile
 const TRADE_SPLIT = [
   { label: 'Books', shortLabel: 'Books', percent: 38 },
   { label: 'Electronics', shortLabel: 'Electronics', percent: 21 },
@@ -75,6 +79,7 @@ const TRADE_SPLIT = [
   { label: 'Everything else', shortLabel: 'Other', percent: 24 }
 ];
 
+// 4200 becomes "4,200+" and 38600 becomes "€38,600"
 const formatStat = (stat) => stat.prefix + formatNumber(stat.value) + stat.suffix;
 
 const statCard = (stat) => `
@@ -102,6 +107,7 @@ document.querySelector('.trade-legend-short').textContent = TRADE_SPLIT
   .map((item) => `${item.shortLabel} ${item.percent}%`)
   .join(' · ');
 
+// The parts of the bar should always add up to the whole bar
 const tradeTotal = TRADE_SPLIT.reduce((sum, item) => sum + item.percent, 0);
 if (tradeTotal !== 100) {
   console.warn(`The trade split adds up to ${tradeTotal}%, not 100%.`);

@@ -1,3 +1,4 @@
+// The links of the mobile menu. icon is the name of a Lucide icon.
 const MENU_LINKS = [
   { label: 'Browse', href: '#browse', icon: 'search' },
   { label: 'How it works', href: '#how', icon: 'circle-help' },
@@ -9,6 +10,7 @@ const $menuButton = $('.header-menu-btn');
 const $mobileMenu = $('#mobile-menu');
 const $menuCloseButton = $('.mobile-menu-close');
 
+// Turns one link object into the HTML of one menu row
 const menuRow = (link) => `
   <li>
     <a class="mobile-menu-link" href="${link.href}">
@@ -41,8 +43,10 @@ $menuCloseButton.on('click', () => {
   $menuButton.trigger('focus');
 });
 
+// Choosing a link closes the menu, and the page jumps to that section
 $('.mobile-menu a').on('click', closeMenu);
 
+// A click on the dimmed area around the panel closes the menu too
 $mobileMenu.on('click', (event) => {
   if (event.target === event.currentTarget) closeMenu();
 });

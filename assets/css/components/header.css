@@ -1,3 +1,4 @@
+/* Jumping to a section leaves room for the sticky header above it */
 html {
   scroll-padding-top: 80px;
 }
@@ -7,6 +8,8 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/* ---------- Top bar ---------- */
 
 .site-header {
   position: sticky;
@@ -103,6 +106,7 @@ a.logo:hover .logo-mark {
   padding: 0 30px;
 }
 
+/* The three-line button and the close button share this look */
 .icon-btn {
   width: 44px;
   height: 44px;
@@ -126,10 +130,14 @@ a.logo:hover .logo-mark {
   transform: scale(0.96);
 }
 
+/* Hidden on desktop, shown at 880px and below */
 .header-menu-btn {
   display: none;
 }
 
+/* ---------- Mobile menu ---------- */
+
+/* The whole screen is dimmed behind the menu panel */
 .mobile-menu {
   display: none;
   position: fixed;
@@ -217,12 +225,15 @@ a.logo:hover .logo-mark {
   font-size: 18px;
 }
 
+/* margin-top: auto pushes the two buttons to the bottom of the panel */
 .mobile-menu-buttons {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-top: auto;
 }
+
+/* ---------- Tablet ---------- */
 
 @media (max-width: 880px) {
   .header-nav {
@@ -237,10 +248,13 @@ a.logo:hover .logo-mark {
     display: flex;
   }
 
+  /* Stops the page behind the open menu from scrolling */
   body.menu-open {
     overflow: hidden;
   }
 }
+
+/* ---------- Mobile ---------- */
 
 @media (max-width: 520px) {
   .header-bar {
