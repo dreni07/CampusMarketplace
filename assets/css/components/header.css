@@ -45,6 +45,11 @@ html {
   border-radius: 12px;
   background: var(--accent);
   color: var(--white);
+  transition: background-color 0.2s ease;
+}
+
+a.logo:hover .logo-mark {
+  background: var(--accentText);
 }
 
 .logo-name {
