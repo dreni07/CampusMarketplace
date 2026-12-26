@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>CampusSwap · Project presentation</title>
+<meta name="description" content="How five students built CampusSwap, a campus marketplace.">
+<link rel="icon" href="../assets/images/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.52.0/font/lucide.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="stage">
+
+<!-- ============ INTRO ============ -->
+<section class="slide dark title" data-part="Intro">
+  <div class="float">
+    <img src="assets/economics-textbook.jpg" alt=""><img src="assets/calculator.jpg" alt=""><img src="assets/desk-lamp.jpg" alt=""><img src="assets/city-bike.jpg" alt=""><img src="assets/monitor.jpg" alt=""><img src="assets/calculus-notes.jpg" alt="">
+  </div>
+  <div class="center">
+    <div class="logo big in"><span class="mark"></span><h1>Campus<b>Swap</b></h1></div>
+    <p class="lead in">Buy, sell and swap with students on your campus.</p>
+    <p class="names in"><span>Dren</span><span>Dorant</span><span>Atien</span><span>Bled</span><span>Blin</span></p>
+    <p class="small in">Programimi në Ueb nga Ana e Klientit · Prof. Ass. Dr. Dhuratë Hyseni · Ass. MSc. Ariana Kadriu</p>
+  </div>
+</section>
+
+<section class="slide dark video" data-part="Intro">
+  <video src="assets/intro.mp4" playsinline preload="auto"></video>
+</section>
+
+<section class="slide" data-part="Intro">
+  <p class="eyebrow in">What it is</p>
+  <h2 class="in">One site, two parts.</h2>
+  <div class="two">
+    <article class="card in"><i class="icon-globe ico"></i><h3>Before you log in</h3><p>The home page, listing details, safety tips, Register and Log in.</p><p class="bigno">5 <small>pages</small></p></article>
+    <article class="card dk in"><i class="icon-layout-dashboard ico"></i><h3>After you log in</h3><p>Overview, Marketplace, Post an item, Swaps, My listings, Saved and Profile.</p><p class="bigno">7 <small>pages</small></p></article>
+  </div>
+  <p class="foot-line in"><i class="icon-graduation-cap"></i>Only <b>@student.uni-pr.edu</b> addresses can register, and handovers happen in person.</p>
+</section>
+
+<!-- ============ HOW WE WORKED ============ -->
+<section class="slide dark part" data-part="How we worked">
+  <p class="huge">1</p><div><h2 class="in">How we worked</h2><p class="lead in">Five people, one repository, one board.</p></div>
+</section>
+
+<section class="slide" data-part="How we worked">
+  <p class="eyebrow in">The team</p>
+  <h2 class="in">Everyone owned whole features.</h2>
+  <div class="team">
+    <article class="card in"><span class="av">DL</span><h3>Dren <em>lead</em></h3><ul><li>Base styles, dashboard layout</li><li>Fresh on campus, listing details</li><li>Register, accounts, safety tips</li><li>Reviews and merges</li></ul></article>
+    <article class="card in"><span class="av">D</span><h3>Dorant</h3><ul><li>Hero and search</li><li>Log in</li><li>My listings, Profile</li><li>React: hero</li></ul></article>
+    <article class="card in"><span class="av">A</span><h3>Atien</h3><ul><li>Swap section, “Post an item” banner</li><li>Listing popup, swap offers</li><li>Swaps page</li><li>React: swap, sell</li></ul></article>
+    <article class="card in"><span class="av">BT</span><h3>Bled</h3><ul><li>How it works</li><li>Footer</li><li>Post an item</li><li>React: how it works, footer</li></ul></article>
+    <article class="card in"><span class="av">BV</span><h3>Blin</h3><ul><li>Navbar, mobile menu</li><li>CampusSwap in numbers</li><li>Overview, Marketplace, Saved</li><li>React: navbar, numbers</li></ul></article>
+  </div>
+</section>
+
+<section class="slide journey" data-part="How we worked">
+  <p class="eyebrow in">One real task, start to finish</p>
+  <h2 class="in">Every change took the same road.</h2>
+  <div class="board in">
+    <div class="col"><h4>To Do</h4></div><div class="col"><h4>In Progress</h4></div><div class="col"><h4>Review</h4></div><div class="col"><h4>Done</h4></div>
+    <div class="ticket"><small>#32 · Atien</small><b>[Dashboard] Swaps</b><span class="tag t1">branch atien/swaps</span><span class="tag t2">PR #37</span><span class="tag t3"><i class="icon-check"></i> merged</span></div>
+  </div>
+  <div class="captions">
+    <p data-only="0"><b>A ticket.</b> A short story, acceptance criteria, and which course topics to use.</p>
+    <p data-only="4"><b>A branch.</b> Nobody works on main. Each task gets its own branch.</p>
+    <p data-only="5"><b>A review.</b> The lead asked for three changes on this one. Atien fixed them.</p>
+    <p data-only="6"><b>A merge.</b> GitHub Actions puts it on the live site in about a minute.</p>
+  </div>
+  <span data-s="6" hidden></span>
+  <div class="veil"></div>
+  <figure class="sheet"><div class="paper"><img class="wide-only" src="assets/ticket.png" alt="Ticket #32 on GitHub, with its story, acceptance criteria and reminder"><img class="phone-only" src="assets/ticket-mobile.png" alt="Ticket #32 on GitHub, with its story, acceptance criteria and reminder"><i class="spot"></i></div></figure>
+  <div class="parts">
+    <p class="parts-head"><b>A real ticket</b>#32, exactly as it is on GitHub</p>
+    <p class="piece"><i class="icon-message-square-quote"></i><span><b>Story</b>Who needs it, and why.</span></p>
+    <p class="piece"><i class="icon-list-checks"></i><span><b>Acceptance criteria</b>The task is done when all of this works.</span></p>
+    <p class="piece"><i class="icon-graduation-cap"></i><span><b>Reminder to use</b>The course topics to practise in this task.</span></p>
+  </div>
+</section>
+
+<section class="slide" data-part="How we worked">
+  <p class="eyebrow in">Pull request #36 · Listing popup</p>
+  <h2 class="in">Reviews caught real bugs.</h2>
+  <div class="two wide">
+    <div class="card review in"><p class="who"><span class="av">DL</span><b>dreni07</b> <em class="pill warn">Changes requested</em></p>
+      <blockquote>“Offer a swap” crashes when all your items are sold (modal.js line 108). Show a short message instead.</blockquote>
+      <p class="who" data-s="1"><span class="av">DL</span><b>dreni07</b> <em class="pill ok">Approved</em></p><blockquote data-s="1">Hey Atien, all fixed, thanks. Merging it now.</blockquote></div>
+    <div data-s="1"><p class="file">modal.js</p><pre>// No unsold items: show a short message
+const nothingToOffer = myItems.length === 0;
+if (nothingToOffer) {
+  offerList.innerHTML = `&lt;p class="offer-none"&gt;
+    You have no unsold items to offer yet.
+    Post an item first.
+  &lt;/p&gt;`;
+}</pre></div>
+  </div>
+</section>
+
+<section class="slide dark" data-part="How we worked">
+  <p class="eyebrow in">From October to December</p>
+  <h2 class="in">The work, in numbers.</h2>
+  <div class="stats">
+    <div class="in"><b data-fact="merged">64</b><span>pull requests merged</span></div>
+    <div class="in"><b><span data-fact="done">55</span><small>/<span data-fact="tasks">55</span></small></b><span>board tasks done, none left</span></div>
+    <div class="in"><b data-fact="sentBack">6</b><span>pull requests sent back for changes</span></div>
+    <div class="in"><b>1</b><span>protected main branch, with no direct pushes</span></div>
+  </div>
+</section>
+
+<!-- ============ REQUIREMENTS ============ -->
+<section class="slide dark part" data-part="Requirements">
+  <p class="huge">2</p><div><h2 class="in">What was asked,<br>and where it is</h2><p class="lead in">Every requirement, with the place you can check it.</p></div>
+</section>
+
+<section class="slide" data-part="Requirements">
+  <p class="eyebrow in">The assignment</p>
+  <h2 class="in">Six areas, one project.</h2>
+  <div class="areas">
+    <div class="card in" style="--w:20"><b>20%</b><h3>HTML</h3><p>12 pages, semantic tags, forms, tables, SEO</p></div>
+    <div class="card in" style="--w:20"><b>20%</b><h3>CSS</h3><p>Grid, Flexbox, responsive, animations</p></div>
+    <div class="card in" style="--w:20"><b>20%</b><h3>JavaScript</h3><p>Validation, DOM, modern JS, jQuery</p></div>
+    <div class="card in" style="--w:20"><b>20%</b><h3>React + UI library</h3><p>The home page, with shadcn/ui and Tailwind CSS</p></div>
+    <div class="card in" style="--w:15"><b>15%</b><h3>Presentation</h3><p>You are watching it</p></div>
+    <div class="card in" style="--w:5"><b>5%</b><h3>GitHub</h3><p>Board, branches, pull requests, reviews</p></div>
+  </div>
+</section>
+
+<section class="slide proofs" data-part="Requirements">
+  <p class="eyebrow in">Requirement 1 · HTML · 20%</p>
+  <h2 class="in">Pages that make sense, even without CSS.</h2>
+  <div class="two wide in">
+    <ul class="proof">
+      <li><b>1 main + 4 functional pages</b><span>we have 12 pages</span></li>
+      <li><b>Semantic tags</b><span>header, nav, main, section, article, footer</span></li>
+      <li><b>Forms</b><span>Register, Log in, Post an item, search, swap offer</span></li>
+      <li><b>Tables, lists, images</b><span>the details table in listing.html</span></li>
+      <li><b>SEO</b><span>title and meta description on every page</span></li>
+      <li><b>Accessibility</b><span>a label for every field, alt text, keyboard use</span></li>
+    </ul>
+    <div class="screens">
+      <div class="screen " data-only="0"><div class="thumbs"><figure style="--n:0"><img src="assets/proof/page-index.jpg" alt="Home page"><figcaption>Home</figcaption></figure><figure style="--n:1"><img src="assets/proof/page-listing.jpg" alt="Listing page"><figcaption>Listing</figcaption></figure><figure style="--n:2"><img src="assets/proof/page-register.jpg" alt="Register page"><figcaption>Register</figcaption></figure><figure style="--n:3"><img src="assets/proof/page-login.jpg" alt="Log in page"><figcaption>Log in</figcaption></figure><figure style="--n:4"><img src="assets/proof/page-safety.jpg" alt="Safety tips page"><figcaption>Safety tips</figcaption></figure><figure style="--n:5"><img src="assets/proof/page-d-index.jpg" alt="Overview page"><figcaption>Overview</figcaption></figure><figure style="--n:6"><img src="assets/proof/page-d-browse.jpg" alt="Marketplace page"><figcaption>Marketplace</figcaption></figure><figure style="--n:7"><img src="assets/proof/page-d-sell.jpg" alt="Post an item page"><figcaption>Post an item</figcaption></figure><figure style="--n:8"><img src="assets/proof/page-d-swaps.jpg" alt="Swaps page"><figcaption>Swaps</figcaption></figure><figure style="--n:9"><img src="assets/proof/page-d-my-listings.jpg" alt="My listings page"><figcaption>My listings</figcaption></figure><figure style="--n:10"><img src="assets/proof/page-d-saved.jpg" alt="Saved page"><figcaption>Saved</figcaption></figure><figure style="--n:11"><img src="assets/proof/page-d-profile.jpg" alt="Profile page"><figcaption>Profile</figcaption></figure></div></div>
+      <div class="screen " data-only="1"><div class="tagged"><img src="assets/proof/home.jpg" alt="Home page with its semantic tags marked"><i style="left:0.42%;top:6.39%;width:99.17%;height:93.11%;--n:2"><em>main</em></i><i class="tag-header" style="left:0.42%;top:0.41%;width:99.17%;height:5.41%;--n:0"><em>header</em></i><i class="tag-nav" style="left:37.22%;top:1.15%;width:23.06%;height:3.61%;--n:1"><em>nav</em></i><i style="left:1.53%;top:7.87%;width:96.94%;height:60.66%;--n:3"><em>section</em></i><i style="left:1.53%;top:70.98%;width:96.94%;height:27.54%;--n:4"><em>section</em></i><i style="left:9.72%;top:86.23%;width:19.51%;height:12.30%;--n:5"><em>article</em></i></div></div>
+      <div class="screen pic" data-only="2"><img src="assets/proof/form.jpg" alt="Register form with an email error"></div>
+      <div class="screen pic" data-only="3"><img src="assets/proof/table.jpg" alt="Listing page with its details table"></div>
+      <div class="screen " data-only="4"><div class="result"><p class="url"><span class="mark"></span>dreni07.github.io › CampusMarketplace</p><p class="res-title">CampusSwap · Buy, sell and swap with students on your campus</p><p class="res-text">Textbooks, notes, laptops and more, bought, sold and swapped between students on your campus. No shipping, no fees.</p></div><p class="file">index.html</p><pre>&lt;title&gt;CampusSwap · Buy, sell and swap
+  with students on your campus&lt;/title&gt;
+&lt;meta name="description"
+  content="Textbooks, notes, laptops…"&gt;</pre></div>
+      <div class="screen " data-only="5"><p class="file">register.html</p><pre>&lt;label for="reg-email"&gt;University email&lt;/label&gt;
+&lt;input id="reg-email" type="email"
+       autocomplete="email" required
+       aria-describedby="email-hint email-error"&gt;
+
+&lt;p id="email-error" role="alert" hidden&gt;…&lt;/p&gt;
+&lt;p id="email-hint"&gt;
+  Only @student.uni-pr.edu addresses can join
+&lt;/p&gt;</pre></div>
+    </div>
+  </div>
+  <span data-s="5" hidden></span>
+</section>
+
+<section class="slide css-proof" data-part="Requirements">
+  <p class="eyebrow in">Requirement 2 · CSS · 20%</p>
+  <h2 class="in">All of it, live on this slide.</h2>
+  <div class="demos">
+    <div class="card in"><div class="demo gradient"></div><h3>Gradient</h3><p>home.css, auth.css</p></div>
+    <div class="card in"><div class="demo gridd"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Grid + Flexbox</h3><p>listing cards, navbar</p></div>
+    <div class="card in"><div class="demo resp"><i></i></div><h3>Responsive</h3><p>desktop, tablet, mobile</p></div>
+    <div class="card in"><div class="demo hov"><button type="button">Hover or Tab</button></div><h3>:hover, :focus, :nth-child</h3><p>buttons, cards, forms</p></div>
+    <div class="card in"><div class="demo keyf"><span class="mark"></span></div><h3>Transforms + keyframes</h3><p>animations.css</p></div>
+    <div class="card in"><div class="demo vars"><i></i><i></i><i></i><i></i><i></i></div><h3>One palette</h3><p>variables.css</p></div>
+  </div>
+</section>
+
+<section class="slide proofs" data-part="Requirements">
+  <p class="eyebrow in">Requirement 3 · JavaScript · 20%</p>
+  <h2 class="in">Modern JavaScript, each piece with a job.</h2>
+  <div class="two wide in">
+    <ul class="proof">
+      <li><b>filter, map</b><span>Marketplace filters, listing cards</span></li>
+      <li><b>reduce</b><span>“Earned this semester” on Overview</span></li>
+      <li><b>setTimeout, callbacks</b><span>toasts, loading states, events</span></li>
+      <li><b>Dates and strings</b><span>“2h ago”, prices, initials</span></li>
+      <li><b>Form validation</b><span>validation.js, used by 3 forms</span></li>
+      <li><b>jQuery</b><span>Log in, Swaps tabs, mobile menu, back to top</span></li>
+    </ul>
+    <div class="screens">
+      <div class="screen " data-only="0"><p class="file">dashboard/browse.js</p><pre>const results = marketListings
+  .filter(matchesSearch)
+  .filter((item) =&gt; chosenCategory === 'All'
+    || item.cat === chosenCategory)
+  .filter((item) =&gt; chosenMax === 0
+    || item.price &lt; chosenMax)
+  .filter((item) =&gt; !swapsOnly || item.swap);
+
+sortResults(results);</pre></div>
+      <div class="screen " data-only="1"><p class="file">dashboard/overview.js</p><pre>const earned = sales.reduce(
+  (total, price) =&gt; total + price, 0);</pre><div class="sum"><p class="chips"></p><p class="total"><b></b><span>Earned this semester (demo account)</span></p></div></div>
+      <div class="screen " data-only="2"><p class="file">components/toast.js</p><pre>clearTimeout(toastTimer);
+toastRegion.replaceChildren(toast);
+toastTimer = setTimeout(() =&gt;
+  toastRegion.replaceChildren(), 2800);</pre><div class="toast-demo"><button type="button" class="try">Show a message</button><p class="mini-toast" role="status"><i class="icon-circle-check"></i>Swap offer sent</p></div></div>
+      <div class="screen " data-only="3"><p class="file">utils/format.js, running now</p><div class="calls"></div></div>
+      <div class="screen " data-only="4"><div class="live-form"><label for="try-email">University email</label><input id="try-email" type="text" inputmode="email" autocomplete="off" spellcheck="false" aria-describedby="try-msg"><p id="try-msg" role="status"></p></div><p class="file">utils/validation.js, running now</p><pre>const emailError = (email) =&gt; {
+  if (!email) return 'Email is required';
+  return isUniversityEmail(email) ? ''
+    : `Use your university email ending in …`;
+};</pre></div>
+      <div class="screen " data-only="5"><p class="file">dashboard/swaps.js</p><pre>$('.swap-tab').on('click', function () {
+  currentTab = $(this).data('tab');
+  showOffers();
+
+  if (!reduceMotion) {
+    $('.offer-grid, .offer-empty')
+      .hide().fadeIn(250);
+  }
+});</pre></div>
+    </div>
+  </div>
+  <span data-s="5" hidden></span>
+</section>
+
+<section class="slide dark" data-part="Requirements">
+  <p class="eyebrow in">Quality</p>
+  <h2 class="in">Asked for 2 browsers. Tested in 3.</h2>
+  <div class="browsers"><span class="in"><i class="icon-check"></i>Dia</span><span class="in"><i class="icon-check"></i>Safari<small>WebKit</small></span><span class="in"><i class="icon-check"></i>Google Chrome</span></div>
+  <div class="stats three">
+    <div class="in"><b data-test="checks">117</b><span>page checks on desktop, tablet and mobile</span></div>
+    <div class="in"><b data-test="problems">0</b><span>script errors, broken images or sideways scrolling</span></div>
+    <div class="in"><b><span data-test="passed">21</span><small>/<span data-test="flows">21</span></small></b><span>full user flows passed, one with only the keyboard</span></div>
+  </div>
+</section>
+
+<section class="slide checklist" data-part="Requirements">
+  <div class="check-top"><div><p class="eyebrow in">The whole assignment</p><h2 class="in">Everything on the list.</h2></div><p class="score in"><b data-end="30">30</b><span>requirements,<br>each one in the project</span></p></div>
+  <div class="groups in">
+    <div class="group"><h3>HTML<small>20%</small></h3><ul><li style="--n:0"><i class="icon-check"></i>12 pages (5 were asked)</li><li style="--n:1"><i class="icon-check"></i>Semantic tags</li><li style="--n:2"><i class="icon-check"></i>Headings in order</li><li style="--n:3"><i class="icon-check"></i>Forms, tables, lists, images</li><li style="--n:4"><i class="icon-check"></i>Title and description</li><li style="--n:5"><i class="icon-check"></i>Labels and alt text</li></ul></div>
+    <div class="group"><h3>CSS<small>20%</small></h3><ul><li style="--n:6"><i class="icon-check"></i>Gradients and typography</li><li style="--n:7"><i class="icon-check"></i>Box model</li><li style="--n:8"><i class="icon-check"></i>Flexbox and Grid</li><li style="--n:9"><i class="icon-check"></i>Desktop, tablet, mobile</li><li style="--n:10"><i class="icon-check"></i>:hover, :focus, :nth-child</li><li style="--n:11"><i class="icon-check"></i>Transitions and keyframes</li></ul></div>
+    <div class="group"><h3>JavaScript<small>20%</small></h3><ul><li style="--n:12"><i class="icon-check"></i>Form validation</li><li style="--n:13"><i class="icon-check"></i>DOM and events</li><li style="--n:14"><i class="icon-check"></i>map, filter, reduce</li><li style="--n:15"><i class="icon-check"></i>setTimeout and callbacks</li><li style="--n:16"><i class="icon-check"></i>Dates and strings</li><li style="--n:17"><i class="icon-check"></i>jQuery</li></ul></div>
+    <div class="group"><h3>React<small>20%</small></h3><ul><li style="--n:18"><i class="icon-check"></i>Home page rebuilt</li><li style="--n:19"><i class="icon-check"></i>Components</li><li style="--n:20"><i class="icon-check"></i>Props and state</li><li style="--n:21"><i class="icon-check"></i>shadcn/ui and Tailwind CSS</li></ul></div>
+    <div class="group"><h3>GitHub<small>5%</small></h3><ul><li style="--n:22"><i class="icon-check"></i>One repo, one lead</li><li style="--n:23"><i class="icon-check"></i>Tasks on a Kanban board</li><li style="--n:24"><i class="icon-check"></i>Protected main branch</li><li style="--n:25"><i class="icon-check"></i>Pull requests and reviews</li></ul></div>
+    <div class="group"><h3>Quality<small>in every part</small></h3><ul><li style="--n:26"><i class="icon-check"></i>Works on every screen size</li><li style="--n:27"><i class="icon-check"></i>Hover and focus states</li><li style="--n:28"><i class="icon-check"></i>Error and success messages</li><li style="--n:29"><i class="icon-check"></i>Tested in 3 browsers</li></ul></div>
+  </div>
+  <p class="now-line in"><i></i>Presentation, 15%: happening right now</p>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="slide dark part" data-part="How it works">
+  <p class="huge">3</p><div><h2 class="in">How it works</h2><p class="lead in">From one click to saved data.</p></div>
+</section>
+
+<section class="slide" data-part="How it works">
+  <p class="eyebrow in">Structure</p>
+  <h2 class="in">Written once, used everywhere.</h2>
+  <div class="layers">
+    <div class="row in"><h3><i class="icon-palette"></i>CSS</h3><span>base<small>colors, fonts</small></span><em>→</em><span>components<small>buttons, cards, forms</small></span><em>→</em><span>layout<small>landing, dashboard</small></span><em>→</em><span class="hot">page<small>only what is special</small></span></div>
+    <div class="row in"><h3><i class="icon-braces"></i>JS</h3><span>data<small>sample listings</small></span><em>→</em><span>utils<small>validation, storage</small></span><em>→</em><span>components<small>popup, toast, card</small></span><em>→</em><span class="hot">page<small>only what is special</small></span></div>
+  </div>
+  <p class="foot-line in"><i class="icon-copy-check"></i>One listing card builds Overview, Marketplace and Saved. One popup opens from all three.</p>
+</section>
+
+<section class="slide flow" data-part="How it works">
+  <p class="eyebrow in">Follow one click</p>
+  <h2 class="in">What happens when you send a swap offer?</h2>
+  <ol class="steps in"><li>Click a card</li><li>Pick an item</li><li>Build the offer</li><li>Save it</li><li>Show it</li></ol>
+  <div class="codes">
+    <div data-only="0"><p class="file">modal.js</p><pre>document.addEventListener('click', (event) =&gt; {
+  const card = event.target.closest('[data-listing-id]');
+  if (!card) return;
+
+  event.preventDefault();
+  openModal(Number(card.dataset.listingId), card);
+});</pre><p class="why">One listener for the whole page. Any card with a listing id opens the popup.</p></div>
+    <div data-only="1"><p class="file">modal.js</p><pre>// filter() keeps only your items that aren't sold
+const myListings = loadUserData('myListings');
+const myItems = myListings.filter(
+  (item) =&gt; item.status !== 'Sold'
+);</pre><p class="why">You can only offer things you still have.</p></div>
+    <div data-only="2"><p class="file">modal.js</p><pre>const offer = {
+  id: Date.now(),
+  direction: 'sent',
+  from: currentListing.seller,
+  theirItem: currentListing.title,
+  cash: cash &gt; 0 ? `+ €${cash} from you` : '',
+  yourItem: myItem.title,
+  status: 'Waiting',
+  // and the icons, initials, date and note
+};</pre><p class="why">The offer is a plain object, with the same shape as the sample data.</p></div>
+    <div data-only="3"><p class="file">modal.js</p><pre>const offers = loadUserData('swapOffers');
+offers.unshift(offer);   // first in the list
+saveUserData('swapOffers', offers);</pre><p class="file">auth.js</p><pre>const userKey = (name, userId = getSession().userId) =&gt;
+  `${name}-${userId}`;   // swapOffers-1</pre><p class="why">It is saved in localStorage, under the id of the account.</p></div>
+    <div data-only="4"><p class="file">modal.js</p><pre>saveToStorage('toastAfterLoad',
+  `Swap offer sent to ${currentListing.seller}`);
+
+window.location.href = 'swaps.html?tab=sent';</pre><p class="why">The next page finds the message, shows it once, and forgets it.</p></div>
+  </div>
+  <span data-s="4" hidden></span>
+</section>
+
+<section class="slide demo-slide" data-part="Live demo">
+  <div class="demo-top"><h2>Live demo</h2><div class="sizes"><button type="button" data-size="desktop" class="on"><i class="icon-monitor"></i>Desktop</button><button type="button" data-size="tablet"><i class="icon-tablet"></i>Tablet</button><button type="button" data-size="phone"><i class="icon-smartphone"></i>Phone</button><button type="button" class="reset"><i class="icon-rotate-ccw"></i>Start over</button></div></div>
+  <div class="demo-area"><div class="device desktop"><iframe title="CampusSwap, running live" data-src="../index.html"></iframe></div></div>
+  <div class="store"><h3><i class="icon-database"></i>localStorage, live</h3><p class="hint">What the browser saves while we click.</p><ul></ul></div>
+</section>
+
+<section class="slide" data-part="React">
+  <p class="eyebrow in">Requirement 4 · React + UI library</p>
+  <h2 class="in">The same heart button, two ways.</h2>
+  <div class="two even">
+    <div class="in"><p class="file">HTML/CSS/JS · listing-card.js</p><pre>heart.addEventListener('click', () =&gt; {
+  toggleSavedItem(item, heart);
+});
+
+// inside toggleSavedItem
+button.setAttribute('aria-pressed',
+  String(savedIds.includes(item.id)));</pre><p class="why">We find the button and change it ourselves.</p></div>
+    <div class="in"><p class="file react">React · FreshOnCampus.jsx</p><pre>const [saved, setSaved] = useState([])
+
+&lt;ListingCard
+  listing={listing}
+  saved={saved.includes(listing.id)}
+  onToggleSave={() =&gt; toggleSave(listing.id)}
+/&gt;</pre><p class="why">We change the state. React updates the page.</p></div>
+  </div>
+  <table class="vs in"><thead><tr><th></th><th>HTML/CSS/JS site</th><th>React version</th></tr></thead><tbody>
+    <tr><th>Reuse</th><td>templates and shared CSS classes</td><td>components with props</td></tr>
+    <tr><th>Styling</th><td>our own CSS files</td><td>Tailwind CSS + shadcn/ui</td></tr>
+    <tr><th>To run it</th><td>open the page</td><td>a build with Vite</td></tr></tbody></table>
+</section>
+
+<!-- ============ END ============ -->
+<section class="slide" data-part="What we learned">
+  <p class="eyebrow in">Honest limits</p>
+  <h2 class="in">What it can't do without a server.</h2>
+  <ul class="limits">
+    <li class="in"><i class="icon-monitor-smartphone"></i><div><b>Data stays in one browser</b><span>Two students on two laptops don't see each other's items.</span></div></li>
+    <li class="in"><i class="icon-lock-open"></i><div><b>Log in is a simulation</b><span>The password is checked in the browser. A real site must do that on a server.</span></div></li>
+    <li class="in"><i class="icon-image-off"></i><div><b>Photos are only previewed</b><span>They are too big for the browser's storage, so they aren't saved.</span></div></li>
+  </ul>
+  <p class="foot-line in"><i class="icon-arrow-right"></i>The next step would be a backend with a real database.</p>
+</section>
+
+<section class="slide dark end" data-part="Thank you">
+  <div class="center">
+    <h2 class="in">Thank you. <b>Questions?</b></h2>
+    <div class="qrs">
+      <figure class="in"><img src="assets/qr-site.svg" alt="QR code for the live site"><figcaption>Live site</figcaption></figure>
+      <figure class="in"><img src="assets/qr-repo.svg" alt="QR code for the repository"><figcaption>Code</figcaption></figure>
+      <figure class="in"><img src="assets/qr-board.svg" alt="QR code for the task board"><figcaption>Task board</figcaption></figure>
+    </div>
+    <p class="lead in">dreni07.github.io/CampusMarketplace</p>
+  </div>
+</section>
+
+<footer class="bar"><nav></nav><button type="button" class="prev" aria-label="Previous"><i class="icon-arrow-left"></i></button><span class="count"></span><button type="button" class="next" aria-label="Next"><i class="icon-arrow-right"></i></button></footer>
+</div>
+<script src="assets/facts.js"></script>
+<script src="assets/tests.js"></script>
+<script src="../assets/js/utils/format.js"></script>
+<script src="../assets/js/utils/validation.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
