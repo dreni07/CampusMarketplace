@@ -4,6 +4,11 @@ const formatNumber = (number) => number.toLocaleString('en-US');
 
 const formatPrice = (price) => `€${formatNumber(price)}`;
 
+const initialsOf = (name) => {
+  const words = name.trim().split(' ').filter((word) => word !== '');
+  return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
+};
+
 const timeAgo = (timestamp) => {
   const hours = Math.floor((Date.now() - timestamp) / (60 * 60 * 1000));
   if (hours < 1) return 'Just now';

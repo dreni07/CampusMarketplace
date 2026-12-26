@@ -1,4 +1,4 @@
-const getSavedIds = () => loadFromStorage('saved') || [];
+const getSavedIds = () => loadUserData('saved');
 
 const setText = (card, selector, text) => {
   const element = card.querySelector(selector);
@@ -18,7 +18,7 @@ const toggleSavedItem = (item, button) => {
     showToast(`Saved ${item.title}`);
   }
 
-  saveToStorage('saved', savedIds);
+  saveUserData('saved', savedIds);
   button.setAttribute('aria-pressed', String(savedIds.includes(item.id)));
 };
 

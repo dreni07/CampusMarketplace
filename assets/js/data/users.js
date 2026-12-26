@@ -1,17 +1,11 @@
-const STUDENT = {
+const DEMO_USER = {
+  id: 1,
   name: 'Arta Krasniqi',
-  initials: 'AK',
+  email: 'arta.krasniqi@student.uni-pr.edu',
   faculty: 'Computer Science',
   year: '3rd year',
-  email: 'arta.krasniqi@student.uni-pr.edu',
-  rating: 4.9,
-  reviewCount: 23,
-  itemsSold: 18,
-  swapsCompleted: 6,
-  memberSince: '2024-09-01',
-  pastSales: [22, 35, 15, 27, 20],
-  meetingSpots: ['Main library', 'Student union'],
-  notifications: { swapOffers: true, priceDrops: true, weeklyDigest: false }
+  joinedAt: new Date('2024-09-01T00:00:00').getTime(),
+  pastSales: [22, 35, 15, 27, 20]
 };
 
 const MY_LISTINGS = [
@@ -42,6 +36,11 @@ const REVIEWS = [
   { initials: 'NK', name: 'Nora K.', when: '1 month ago', stars: 5, text: 'Great notes, very organised. Would trade again.' }
 ];
 
-seedStorage('myListings', MY_LISTINGS);
-seedStorage('swapOffers', SWAP_OFFERS);
-seedStorage('saved', [3, 6, 8, 15]);
+// the demo account behind "Continue with Google", filled with sample data for the presentation
+saveAccount(DEMO_USER);
+seedStorage(userKey('myListings', DEMO_USER.id), MY_LISTINGS);
+seedStorage(userKey('swapOffers', DEMO_USER.id), SWAP_OFFERS);
+seedStorage(userKey('saved', DEMO_USER.id), [3, 6, 8, 15]);
+seedStorage(userKey('activity', DEMO_USER.id), ACTIVITY);
+seedStorage(userKey('reviews', DEMO_USER.id), REVIEWS);
+seedStorage(userKey('meetingSpots', DEMO_USER.id), ['Main library', 'Student union']);

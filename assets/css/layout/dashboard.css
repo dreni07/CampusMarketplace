@@ -140,6 +140,10 @@
   background: var(--bg);
 }
 
+.notif-empty {
+  padding: 10px;
+}
+
 .notif-icon {
   --iconBoxSize: 36px;
   background: var(--alt);

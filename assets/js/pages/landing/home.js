@@ -13,12 +13,17 @@ $heroSearch.on('submit', (event) => {
   window.location.href = `dashboard/browse.html?q=${encodeURIComponent(searchText)}`;
 });
 
-const getSavedIds = () => loadFromStorage('saved') || [];
+const getSavedIds = () => (getCurrentUser() ? loadUserData('saved') : []);
 
 const toggleSaved = (id, heart) => {
+  if (!getCurrentUser()) {
+    window.location.href = 'login.html';
+    return;
+  }
+
   const savedIds = getSavedIds();
   const newIds = savedIds.includes(id) ? savedIds.filter((savedId) => savedId !== id) : [...savedIds, id];
-  saveToStorage('saved', newIds);
+  saveUserData('saved', newIds);
   heart.setAttribute('aria-pressed', String(newIds.includes(id)));
 };
 

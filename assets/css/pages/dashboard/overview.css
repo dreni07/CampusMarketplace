@@ -174,11 +174,6 @@
   --avatarFont: 13px;
 }
 
-.offers-empty {
-  font-size: 14px;
-  color: var(--muted);
-}
-
 .row {
   display: flex;
   align-items: center;

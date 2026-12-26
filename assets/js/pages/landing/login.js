@@ -8,6 +8,7 @@ const $loginView = $('#login-view');
 const $doneView = $('#login-done');
 
 let touched = {};
+let accountError = { email: '', password: '' };
 
 const showError = ($input, error) => {
   const visible = error !== '' && touched[$input.attr('name')] === true;
@@ -22,8 +23,8 @@ const showError = ($input, error) => {
 
 const render = () => {
   const errors = {
-    email: emailError($email.val().trim()),
-    password: passwordError($password.val())
+    email: emailError($email.val().trim()) || accountError.email,
+    password: passwordError($password.val()) || accountError.password
   };
 
   showError($email, errors.email);
@@ -48,13 +49,22 @@ const setLoading = (loading) => {
   $('#submit-label').text(loading ? 'Logging in…' : 'Log in');
 };
 
-const showDone = () => {
+const logIn = (account) => {
+  startSession(account, $('#login-remember').prop('checked'));
+  $('.done-text').text(`Welcome back, ${account.name.split(' ')[0]}. Taking you to your dashboard…`);
   $loginView.prop('hidden', true);
   $doneView.prop('hidden', false);
   $('#done-title').trigger('focus');
+
+  setTimeout(() => {
+    window.location.href = 'dashboard/index.html';
+  }, 1500);
 };
 
-$('.input').on('input', render);
+$('.input').on('input', () => {
+  accountError = { email: '', password: '' };
+  render();
+});
 
 $('.input').on('blur', function () {
   touched[$(this).attr('name')] = true;
@@ -79,35 +89,27 @@ $form.on('submit', (event) => {
     return;
   }
 
-  const session = {
-    email: $email.val().trim().toLowerCase(),
-    remember: $('#login-remember').prop('checked'),
-    loggedInAt: Date.now()
-  };
   setLoading(true);
 
   setTimeout(() => {
-    startSession(session);
     setLoading(false);
-    showDone();
+    const account = findAccount($email.val().trim());
+
+    if (!account) {
+      accountError = { email: 'No account with this email. Register first.', password: '' };
+    } else if (account.password !== $password.val()) {
+      accountError = { email: '', password: 'Wrong password. Try again.' };
+    } else {
+      logIn(account);
+      return;
+    }
+
+    render();
+    (accountError.email ? $email : $password).trigger('focus');
   }, 1200);
 });
 
-$googleButton.on('click', () => {
-  startSession({ google: true, remember: $('#login-remember').prop('checked'), loggedInAt: Date.now() });
-  showDone();
-});
-
-$('#done-reset').on('click', () => {
-  endSession();
-  $form.trigger('reset');
-  touched = {};
-  showPassword(false);
-  render();
-  $doneView.prop('hidden', true);
-  $loginView.prop('hidden', false);
-  $email.trigger('focus');
-});
+$googleButton.on('click', () => logIn(DEMO_USER));
 
 $('#copyright-year').text(new Date().getFullYear());
 

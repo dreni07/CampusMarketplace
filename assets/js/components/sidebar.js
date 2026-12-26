@@ -1,3 +1,9 @@
+const currentUser = getCurrentUser();
+
+if (!currentUser) {
+  window.location.replace('../login.html');
+}
+
 const sidePanel = document.querySelector('#side');
 const sideBackdrop = document.querySelector('.side-backdrop');
 const drawerButton = document.querySelector('.menu-btn');
@@ -10,15 +16,24 @@ const notifList = document.querySelector('.notif-list');
 const activityTemplate = document.querySelector('#activity-row');
 const markReadButton = document.querySelector('.notif-read');
 const logoutLink = document.querySelector('.side-logout');
+const userInitials = initialsOf(currentUser.name);
+const activity = loadUserData('activity');
 
-const waitingOffers = loadFromStorage('swapOffers').filter((offer) => offer.direction === 'received' && offer.status === 'Pending');
+document.querySelectorAll('.side-user .avatar, .top-avatar .avatar').forEach((avatar) => {
+  avatar.textContent = userInitials;
+});
+document.querySelector('.side-user-info strong').textContent = currentUser.name;
+document.querySelector('.side-user-info span').textContent = currentUser.faculty || 'Student';
+document.querySelector('.top-avatar').setAttribute('aria-label', `${userInitials}, your profile`);
+
+const waitingOffers = loadUserData('swapOffers').filter((offer) => offer.direction === 'received' && offer.status === 'Pending');
 
 if (waitingOffers.length > 0) {
   swapCount.textContent = waitingOffers.length;
   swapCount.hidden = false;
 }
 
-ACTIVITY.forEach((item) => {
+activity.forEach((item) => {
   const row = activityTemplate.content.cloneNode(true);
   row.querySelector('.notif-row').href = item.href;
   row.querySelector('.notif-icon i').className = `icon-${item.icon}`;
@@ -27,7 +42,8 @@ ACTIVITY.forEach((item) => {
   notifList.append(row);
 });
 
-notifDot.hidden = loadFromStorage('notificationsRead') === true;
+document.querySelector('.notif-empty').hidden = activity.length > 0;
+notifDot.hidden = activity.length === 0 || loadUserData('notificationsRead', false);
 
 const closeNotifications = () => {
   notifDrop.hidden = true;
@@ -41,7 +57,7 @@ notifButton.addEventListener('click', () => {
 });
 
 markReadButton.addEventListener('click', () => {
-  saveToStorage('notificationsRead', true);
+  saveUserData('notificationsRead', true);
   notifDot.hidden = true;
   closeNotifications();
   notifButton.focus();

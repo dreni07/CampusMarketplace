@@ -17,8 +17,8 @@ const tabFilters = {
 };
 
 const changeStatus = (id, status, message) => {
-  const offers = loadFromStorage('swapOffers').map((offer) => offer.id === id ? { ...offer, status: status } : offer);
-  saveToStorage('swapOffers', offers);
+  const offers = loadUserData('swapOffers').map((offer) => offer.id === id ? { ...offer, status: status } : offer);
+  saveUserData('swapOffers', offers);
   showOffers();
   showToast(message);
   $(`.swap-tab[data-tab="${currentTab}"]`).trigger('focus');
@@ -79,7 +79,7 @@ const updateCounts = (offers) => {
 };
 
 const showOffers = () => {
-  const offers = loadFromStorage('swapOffers');
+  const offers = loadUserData('swapOffers');
   const shown = offers.filter(tabFilters[currentTab]);
 
   offerGrid.replaceChildren(...shown.map(buildCard));
