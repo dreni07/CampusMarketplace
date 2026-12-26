@@ -117,8 +117,13 @@ form.addEventListener('submit', (event) => {
   setLoading(true);
 
   setTimeout(() => {
-    // no password is saved: without a server there is nowhere safe to keep it
-    registerUser({ name: values.name.trim(), email: values.email.toLowerCase(), joinedAt: Date.now() });
+    saveAccount({
+      id: Date.now(),
+      name: values.name.trim(),
+      email: values.email.toLowerCase(),
+      password: values.password,
+      joinedAt: Date.now(),
+    });
     spinner.hidden = true;
     submitLabel.textContent = 'Account created';
     document.querySelector('#register-success').hidden = false;
@@ -129,9 +134,13 @@ form.addEventListener('submit', (event) => {
   }, 1200);
 });
 
-document.querySelector('#google-btn').addEventListener('click', showDone);
+document.querySelector('#google-btn').addEventListener('click', () => {
+  startSession(DEMO_USER, false);
+  showDone();
+});
 
 document.querySelector('#done-reset').addEventListener('click', () => {
+  endSession();
   form.reset();
   touched = {};
   submitted = false;

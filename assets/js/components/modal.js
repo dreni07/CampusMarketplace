@@ -65,7 +65,7 @@ const openModal = (id, card) => {
   offerButton.hidden = !canSwap;
 
   // The heart: is this listing in the saved list?
-  const saved = loadFromStorage('saved') || [];
+  const saved = loadUserData('saved');
   heartButton.setAttribute('aria-pressed', String(saved.includes(currentListing.id)));
 
   // Always start with the buttons, not the offer form
@@ -90,7 +90,7 @@ const showButtons = () => {
 
 const showOfferForm = () => {
   // filter() keeps only your items that aren't sold
-  const myListings = loadFromStorage('myListings');
+  const myListings = loadUserData('myListings');
   const myItems = myListings.filter((item) => item.status !== 'Sold');
 
   // One radio button with a label for each item. The first one is already chosen.
@@ -107,7 +107,7 @@ const showOfferForm = () => {
   // No unsold items: show a short message instead of the radio buttons
   const nothingToOffer = myItems.length === 0;
   if (nothingToOffer) {
-    offerList.innerHTML = '<p class="offer-none">All your items are sold, so there is nothing to offer yet. Post an item first.</p>';
+    offerList.innerHTML = '<p class="offer-none">You have no unsold items to offer yet. Post an item first.</p>';
   }
 
   cashInput.value = '';
@@ -129,7 +129,7 @@ const sendOffer = (event) => {
 
   // Which of your items is chosen?
   const chosenId = Number(offerForm.querySelector('input[name="my-item"]:checked').value);
-  const myItem = loadFromStorage('myListings').find((item) => item.id === chosenId);
+  const myItem = loadUserData('myListings').find((item) => item.id === chosenId);
 
   // Number() turns the text in the cash box into a number (empty box = 0)
   const cash = Number(cashInput.value);
@@ -151,9 +151,9 @@ const sendOffer = (event) => {
   };
 
   // Add it to the swap offers in localStorage
-  const offers = loadFromStorage('swapOffers');
+  const offers = loadUserData('swapOffers');
   offers.unshift(offer);                      // unshift() puts it first in the list
-  saveToStorage('swapOffers', offers);
+  saveUserData('swapOffers', offers);
 
   // Save the message, so the Swaps page shows it after it opens
   saveToStorage('toastAfterLoad', `Swap offer sent to ${currentListing.seller}`);
@@ -164,7 +164,7 @@ const sendOffer = (event) => {
 
 // 7. Save or unsave the listing with the heart
 const toggleSaved = () => {
-  let saved = loadFromStorage('saved') || [];
+  let saved = loadUserData('saved');
 
   if (saved.includes(currentListing.id)) {
     saved = saved.filter((id) => id !== currentListing.id);   // remove it
@@ -174,7 +174,7 @@ const toggleSaved = () => {
     heartButton.setAttribute('aria-pressed', 'true');
   }
 
-  saveToStorage('saved', saved);
+  saveUserData('saved', saved);
 
   // Keep the heart on the card the same as the heart in the popup
   const cardHeart = openedFrom ? openedFrom.closest('.listing')?.querySelector('.fav') : null;

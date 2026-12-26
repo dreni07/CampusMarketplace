@@ -1,30 +1,35 @@
-seedStorage('notificationSettings', STUDENT.notifications);
-seedStorage('meetingSpots', STUDENT.meetingSpots);
+const NOTIFICATION_DEFAULTS = { swapOffers: true, priceDrops: true, weeklyDigest: false };
 
-let notificationSettings = loadFromStorage('notificationSettings');
-let meetingSpots = loadFromStorage('meetingSpots');
+let notificationSettings = loadUserData('notificationSettings', NOTIFICATION_DEFAULTS);
+let meetingSpots = loadUserData('meetingSpots');
+
+const reviews = loadUserData('reviews');
+const soldListings = loadUserData('myListings').filter((item) => item.status === 'Sold');
+const doneSwaps = loadUserData('swapOffers').filter((offer) => offer.status === 'Accepted' || offer.status === 'Completed');
+const rating = reviews.reduce((total, review) => total + review.stars, 0) / reviews.length;
+const reviewCount = reviews.length === 1 ? '1 review' : `${reviews.length} reviews`;
 
 const switchButtons = document.querySelectorAll('.switch-btn');
 const spotChips = document.querySelectorAll('.spot-chip');
 const reviewList = document.querySelector('.review-list');
 const reviewTemplate = document.querySelector('#review-row');
 
-const memberSince = new Date(`${STUDENT.memberSince}T00:00:00`);
+document.querySelector('#profile-initials').textContent = initialsOf(currentUser.name);
+document.querySelector('#profile-name').textContent = currentUser.name;
+document.querySelector('#profile-study').textContent = currentUser.faculty ? `${currentUser.faculty} · ${currentUser.year}` : 'Student';
+document.querySelector('#profile-email').textContent = currentUser.email;
 
-document.querySelector('#profile-initials').textContent = STUDENT.initials;
-document.querySelector('#profile-name').textContent = STUDENT.name;
-document.querySelector('#profile-study').textContent = `${STUDENT.faculty} · ${STUDENT.year}`;
-document.querySelector('#profile-email').textContent = STUDENT.email;
+document.querySelector('#figure-rating').textContent = reviews.length > 0 ? rating.toFixed(1) : 'New';
+document.querySelector('.figure-star').hidden = reviews.length === 0;
+document.querySelector('#figure-reviews').textContent = reviewCount;
+document.querySelector('#figure-sold').textContent = (currentUser.pastSales || []).length + soldListings.length;
+document.querySelector('#figure-swaps').textContent = doneSwaps.length;
+document.querySelector('#figure-member').textContent = new Date(currentUser.joinedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
-document.querySelector('#figure-rating').textContent = STUDENT.rating.toFixed(1);
-document.querySelector('#figure-reviews').textContent = `${STUDENT.reviewCount} reviews`;
-document.querySelector('#figure-sold').textContent = STUDENT.itemsSold;
-document.querySelector('#figure-swaps').textContent = STUDENT.swapsCompleted;
-document.querySelector('#figure-member').textContent = memberSince.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+document.querySelector('#reviews-note').textContent = reviewCount;
+document.querySelector('.review-empty').hidden = reviews.length > 0;
 
-document.querySelector('#reviews-note').textContent = `${STUDENT.reviewCount} reviews`;
-
-REVIEWS.forEach((review) => {
+reviews.forEach((review) => {
   const row = reviewTemplate.content.cloneNode(true);
   const stars = row.querySelector('.review-stars');
 
@@ -49,7 +54,7 @@ switchButtons.forEach((button) => {
     button.setAttribute('aria-checked', String(turnedOn));
 
     notificationSettings = { ...notificationSettings, [setting]: turnedOn };
-    saveToStorage('notificationSettings', notificationSettings);
+    saveUserData('notificationSettings', notificationSettings);
   });
 });
 
@@ -63,7 +68,7 @@ spotChips.forEach((chip) => {
     meetingSpots = chosen
       ? [...meetingSpots, chip.value]
       : meetingSpots.filter((spot) => spot !== chip.value);
-    saveToStorage('meetingSpots', meetingSpots);
+    saveUserData('meetingSpots', meetingSpots);
   });
 });
 

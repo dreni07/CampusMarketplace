@@ -362,6 +362,11 @@
   --avatarFont: 9px;
 }
 
+.empty-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .empty-state {
   display: flex;
   flex-direction: column;

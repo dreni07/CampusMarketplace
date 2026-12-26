@@ -1,4 +1,4 @@
-let myListings = loadFromStorage('myListings');
+let myListings = loadUserData('myListings');
 let currentFilter = 'all';
 
 const listEl = document.querySelector('.my-listing-list');
@@ -62,15 +62,15 @@ listEl.addEventListener('click', (event) => {
 
   if (action === 'sold') {
     myListings = myListings.map((item) => item.id === id ? { ...item, status: 'Sold' } : item);
-    saveToStorage('myListings', myListings);
+    saveUserData('myListings', myListings);
     showToast('Marked as sold — nice one!');
   } else if (action === 'relist') {
     myListings = myListings.map((item) => item.id === id ? { ...item, status: 'Active' } : item);
-    saveToStorage('myListings', myListings);
+    saveUserData('myListings', myListings);
     showToast('Listing is live again');
   } else if (action === 'remove') {
     myListings = myListings.filter((item) => item.id !== id);
-    saveToStorage('myListings', myListings);
+    saveUserData('myListings', myListings);
     showToast('Listing removed');
   }
 

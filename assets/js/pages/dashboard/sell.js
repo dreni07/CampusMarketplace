@@ -120,7 +120,7 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  const myListings = loadFromStorage('myListings');
+  const myListings = loadUserData('myListings');
   myListings.unshift({
     id: Date.now(),
     title,
@@ -133,7 +133,7 @@ form.addEventListener('submit', (event) => {
     saves: 0,
     posted: Date.now(),
   });
-  saveToStorage('myListings', myListings);
+  saveUserData('myListings', myListings);
   saveToStorage('toastAfterLoad', 'Your listing is live on CampusSwap');
 
   clearForm();

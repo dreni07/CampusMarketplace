@@ -1,15 +1,15 @@
 const allListings = loadFromStorage('listings');
-const myListings = loadFromStorage('myListings');
-const swapOffers = loadFromStorage('swapOffers');
+const myListings = loadUserData('myListings');
+const swapOffers = loadUserData('swapOffers');
 
 const activeListings = myListings.filter((item) => item.status === 'Active');
 const soldListings = myListings.filter((item) => item.status === 'Sold');
 const offersWaiting = swapOffers.filter((offer) => offer.direction === 'received' && offer.status === 'Pending');
 
-const sales = [...STUDENT.pastSales, ...soldListings.map((item) => item.price)];
+const sales = [...(currentUser.pastSales || []), ...soldListings.map((item) => item.price)];
 const earned = sales.reduce((total, price) => total + price, 0);
 
-const firstName = STUDENT.name.split(' ')[0];
+const firstName = currentUser.name.split(' ')[0];
 document.querySelector('#welcome-title').textContent = `Welcome back, ${firstName}`;
 
 let welcomeLine = 'No swap offers are waiting for you right now.';
@@ -23,7 +23,7 @@ document.querySelector('.welcome-line').textContent = welcomeLine;
 document.querySelector('#stat-active').textContent = activeListings.length;
 document.querySelector('#note-active').textContent = `${myListings.length} total`;
 document.querySelector('#stat-earned').textContent = formatPrice(earned);
-document.querySelector('#note-earned').textContent = `${sales.length} sales`;
+document.querySelector('#note-earned').textContent = sales.length === 1 ? '1 sale' : `${sales.length} sales`;
 document.querySelector('#stat-offers').textContent = offersWaiting.length;
 
 const pickedGrid = document.querySelector('.picked-grid');
@@ -51,7 +51,7 @@ document.querySelector('.offers-empty').hidden = offersWaiting.length > 0;
 
 const activityRows = document.querySelector('.activity-rows');
 
-ACTIVITY.forEach((item) => {
+activity.forEach((item) => {
   activityRows.innerHTML += `
     <li>
       <a class="row" href="${item.href}">
@@ -66,6 +66,8 @@ ACTIVITY.forEach((item) => {
 
 const myRows = document.querySelector('.my-rows');
 
+document.querySelector('.activity-empty').hidden = activity.length > 0;
+
 myListings.slice(0, 3).forEach((item) => {
   myRows.innerHTML += `
     <li class="row">
@@ -78,3 +80,5 @@ myListings.slice(0, 3).forEach((item) => {
       <strong class="row-price">${formatPrice(item.price)}</strong>
     </li>`;
 });
+
+document.querySelector('.mine-empty').hidden = myListings.length > 0;

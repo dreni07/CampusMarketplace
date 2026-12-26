@@ -1,13 +1,31 @@
-const USERS_KEY = 'users';
+const ACCOUNTS_KEY = 'accounts';
 const SESSION_KEY = 'session';
 
-const isRegistered = (email) => (loadFromStorage(USERS_KEY) || []).some((user) => user.email === email.toLowerCase());
+const getAccounts = () => loadFromStorage(ACCOUNTS_KEY) || [];
 
-const registerUser = (user) => {
-  const others = (loadFromStorage(USERS_KEY) || []).filter((saved) => saved.email !== user.email);
-  saveToStorage(USERS_KEY, [...others, user]);
+const findAccount = (email) => getAccounts().find((account) => account.email === email.toLowerCase());
+
+const isRegistered = (email) => findAccount(email) !== undefined;
+
+const saveAccount = (account) => {
+  const others = getAccounts().filter((saved) => saved.email !== account.email);
+  saveToStorage(ACCOUNTS_KEY, [...others, account]);
 };
 
-const startSession = (session) => saveToStorage(SESSION_KEY, session);
+const startSession = (account, remember) => saveToStorage(SESSION_KEY, { userId: account.id, remember, loggedInAt: Date.now() });
 
 const endSession = () => removeFromStorage(SESSION_KEY);
+
+const getSession = () => loadFromStorage(SESSION_KEY);
+
+const getCurrentUser = () => {
+  const session = getSession();
+  return session ? getAccounts().find((account) => account.id === session.userId) : undefined;
+};
+
+// every account keeps its own lists, saved under its id: myListings-1, saved-1, ...
+const userKey = (name, userId = getSession().userId) => `${name}-${userId}`;
+
+const loadUserData = (name, empty = []) => loadFromStorage(userKey(name)) || empty;
+
+const saveUserData = (name, value) => saveToStorage(userKey(name), value);
