@@ -5,11 +5,17 @@ const getAccounts = () => loadFromStorage(ACCOUNTS_KEY) || [];
 
 const findAccount = (email) => getAccounts().find((account) => account.email === email.toLowerCase());
 
+const findAccountById = (id) => getAccounts().find((account) => account.id === id);
+
 const isRegistered = (email) => findAccount(email) !== undefined;
 
 const saveAccount = (account) => {
   const others = getAccounts().filter((saved) => saved.email !== account.email);
   saveToStorage(ACCOUNTS_KEY, [...others, account]);
+};
+
+const updateAccount = (changed) => {
+  saveToStorage(ACCOUNTS_KEY, getAccounts().map((account) => (account.id === changed.id ? changed : account)));
 };
 
 const startSession = (account, remember) => saveToStorage(SESSION_KEY, { userId: account.id, remember, loggedInAt: Date.now() });
@@ -20,7 +26,7 @@ const getSession = () => loadFromStorage(SESSION_KEY);
 
 const getCurrentUser = () => {
   const session = getSession();
-  return session ? getAccounts().find((account) => account.id === session.userId) : undefined;
+  return session ? findAccountById(session.userId) : undefined;
 };
 
 // every account keeps its own lists, saved under its id: myListings-1, saved-1, ...

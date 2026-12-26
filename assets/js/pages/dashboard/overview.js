@@ -64,21 +64,4 @@ activity.forEach((item) => {
     </li>`;
 });
 
-const myRows = document.querySelector('.my-rows');
-
 document.querySelector('.activity-empty').hidden = activity.length > 0;
-
-myListings.slice(0, 3).forEach((item) => {
-  myRows.innerHTML += `
-    <li class="row">
-      <span class="icon-box row-thumb"><i class="icon-${item.icon}" aria-hidden="true"></i></span>
-      <span class="row-text">
-        <strong>${item.title}</strong>
-        <span class="row-sub">${item.views} views · ${item.saves} saves</span>
-      </span>
-      <span class="pill pill-${item.status.toLowerCase()}">${item.status}</span>
-      <strong class="row-price">${formatPrice(item.price)}</strong>
-    </li>`;
-});
-
-document.querySelector('.mine-empty').hidden = myListings.length > 0;

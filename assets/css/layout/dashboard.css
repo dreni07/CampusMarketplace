@@ -77,10 +77,6 @@
   color: var(--muted);
 }
 
-.top-search {
-  width: 340px;
-}
-
 .notif {
   position: relative;
 }
@@ -178,12 +174,6 @@
 .top-avatar:hover .avatar {
   transform: translateY(-1px);
   box-shadow: var(--shadowButtonDash);
-}
-
-@media (max-width: 1180px) {
-  .top-search {
-    display: none;
-  }
 }
 
 @media (max-width: 960px) {

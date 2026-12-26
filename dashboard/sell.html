@@ -69,11 +69,6 @@
           <h1>Post an item</h1>
           <p class="top-sub">Sell or swap something you no longer need</p>
         </div>
-        <form class="searchbox top-search" action="browse.html" role="search">
-          <i class="icon-search" aria-hidden="true"></i>
-          <label class="sr" for="top-search">Search the marketplace</label>
-          <input id="top-search" type="search" name="q" placeholder="Search the marketplace…">
-        </form>
         <div class="notif">
           <button class="icon-btn notif-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-drop">
             <i class="icon-bell" aria-hidden="true"></i>
@@ -105,9 +100,9 @@
               <div class="photo-grid">
                 <input class="sr" id="sell-photos" type="file" accept="image/*" multiple>
                 <label class="photo-add" for="sell-photos"><i class="icon-camera" aria-hidden="true"></i>Add photo</label>
-                <div class="photo-slot"><img alt="Your photo 1" hidden></div>
-                <div class="photo-slot"><img alt="Your photo 2" hidden></div>
-                <div class="photo-slot"><img alt="Your photo 3" hidden></div>
+                <div class="photo-slot"><img alt="Your photo 1" hidden><button class="photo-remove" type="button" aria-label="Remove photo 1" hidden><i class="icon-x" aria-hidden="true"></i></button></div>
+                <div class="photo-slot"><img alt="Your photo 2" hidden><button class="photo-remove" type="button" aria-label="Remove photo 2" hidden><i class="icon-x" aria-hidden="true"></i></button></div>
+                <div class="photo-slot"><img alt="Your photo 3" hidden><button class="photo-remove" type="button" aria-label="Remove photo 3" hidden><i class="icon-x" aria-hidden="true"></i></button></div>
               </div>
             </div>
 

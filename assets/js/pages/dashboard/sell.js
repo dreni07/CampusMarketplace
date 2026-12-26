@@ -12,13 +12,16 @@ const form = document.querySelector('.sell-form');
 const titleInput = document.querySelector('#sell-title');
 const priceInput = document.querySelector('#sell-price');
 const photoInput = document.querySelector('#sell-photos');
-const photoSlots = document.querySelectorAll('.photo-slot img');
+const photoSlots = document.querySelectorAll('.photo-slot');
 const choiceGroups = document.querySelectorAll('[data-choice]');
 const swapSwitch = document.querySelector('.swap-row .switch-btn');
 const preview = document.querySelector('.sell-preview');
 const previewPhoto = preview.querySelector('.listing-photo');
 const previewIcon = preview.querySelector('.listing-no-photo');
 const startChoices = [...form.querySelectorAll('[aria-pressed="true"]')];
+const MAX_PHOTOS = 3;
+
+let photoUrls = [];
 
 const chosen = (name) => form.querySelector(`[data-choice="${name}"] [aria-pressed="true"]`).value;
 const isSwapOn = () => swapSwitch.getAttribute('aria-checked') === 'true';
@@ -55,14 +58,23 @@ const choose = (group, button) => {
   group.querySelectorAll('button').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
 };
 
-const showPhotos = (urls) => {
-  photoSlots.forEach((img, index) => {
-    img.hidden = !urls[index];
-    if (urls[index]) img.src = urls[index];
+const showPhotos = () => {
+  photoSlots.forEach((slot, index) => {
+    const img = slot.querySelector('img');
+    img.hidden = !photoUrls[index];
+    slot.querySelector('.photo-remove').hidden = !photoUrls[index];
+    if (photoUrls[index]) img.src = photoUrls[index];
   });
-  previewPhoto.hidden = urls.length === 0;
-  previewIcon.hidden = urls.length > 0;
-  if (urls.length) previewPhoto.src = urls[0];
+  photoInput.disabled = photoUrls.length === MAX_PHOTOS;
+  previewPhoto.hidden = photoUrls.length === 0;
+  previewIcon.hidden = photoUrls.length > 0;
+  if (photoUrls.length) previewPhoto.src = photoUrls[0];
+};
+
+const removePhoto = (index) => {
+  URL.revokeObjectURL(photoUrls[index]);
+  photoUrls = photoUrls.filter((url, position) => position !== index);
+  showPhotos();
 };
 
 const clearForm = () => {
@@ -71,7 +83,9 @@ const clearForm = () => {
   swapSwitch.setAttribute('aria-checked', 'true');
   showError(titleInput, '');
   showError(priceInput, '');
-  showPhotos([]);
+  photoUrls.forEach((url) => URL.revokeObjectURL(url));
+  photoUrls = [];
+  showPhotos();
   updatePreview();
 };
 
@@ -98,7 +112,20 @@ swapSwitch.addEventListener('click', () => {
 
 // photos are only shown, never saved: big images would fill the browser's storage
 photoInput.addEventListener('change', () => {
-  showPhotos([...photoInput.files].slice(0, 3).map((file) => URL.createObjectURL(file)));
+  const files = [...photoInput.files];
+  const room = MAX_PHOTOS - photoUrls.length;
+
+  if (files.length > room) showToast(`You can add up to ${MAX_PHOTOS} photos`);
+  photoUrls = [...photoUrls, ...files.slice(0, room).map((file) => URL.createObjectURL(file))];
+  photoInput.value = '';
+  showPhotos();
+});
+
+photoSlots.forEach((slot, index) => {
+  slot.querySelector('.photo-remove').addEventListener('click', () => {
+    removePhoto(index);
+    photoInput.focus();
+  });
 });
 
 document.querySelector('.sell-clear').addEventListener('click', () => {

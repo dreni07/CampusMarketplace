@@ -69,11 +69,6 @@
           <h1>Profile</h1>
           <p class="top-sub">How other students see you</p>
         </div>
-        <form class="searchbox top-search" action="browse.html" role="search">
-          <i class="icon-search" aria-hidden="true"></i>
-          <label class="sr" for="top-search">Search the marketplace</label>
-          <input id="top-search" type="search" name="q" placeholder="Search the marketplace…">
-        </form>
         <div class="notif">
           <button class="icon-btn notif-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-drop">
             <i class="icon-bell" aria-hidden="true"></i>
@@ -192,6 +187,79 @@
     </div>
   </div>
 
+  <dialog class="modal profile-modal" aria-labelledby="edit-title">
+    <form class="profile-form" novalidate>
+      <div class="profile-form-head">
+        <h2 id="edit-title">Edit profile</h2>
+        <button class="modal-close edit-close" type="button" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="profile-form-preview">
+        <span class="avatar avatar-accent" id="edit-initials" aria-hidden="true"></span>
+        <p>This is how other students see you on CampusSwap.</p>
+      </div>
+
+      <div class="field">
+        <label for="edit-name">Full name</label>
+        <input class="input" id="edit-name" name="name" type="text" autocomplete="name" required aria-describedby="edit-name-error">
+        <p class="msg msg-error" id="edit-name-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-email">University email</label>
+        <input class="input" id="edit-email" name="email" type="email" autocomplete="email" required aria-describedby="edit-email-error">
+        <p class="msg msg-error" id="edit-email-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+      </div>
+
+      <div class="profile-form-row">
+        <div class="field">
+          <label for="edit-faculty">Faculty</label>
+          <div class="input-wrap select-wrap">
+            <select class="input" id="edit-faculty" name="faculty" required aria-describedby="edit-faculty-error">
+              <option value="">Choose…</option>
+              <option>Architecture</option>
+              <option>Chemistry</option>
+              <option>Computer Engineering</option>
+              <option>Computer Science</option>
+              <option>Economics</option>
+              <option>Electrical Engineering</option>
+              <option>History</option>
+              <option>Law</option>
+              <option>Mechanical Engineering</option>
+              <option>Media Studies</option>
+              <option>Medicine</option>
+              <option>Pharmacy</option>
+              <option>Psychology</option>
+            </select>
+            <i class="icon-chevron-down" aria-hidden="true"></i>
+          </div>
+          <p class="msg msg-error" id="edit-faculty-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+        </div>
+
+        <div class="field">
+          <label for="edit-year">Year of study</label>
+          <div class="input-wrap select-wrap">
+            <select class="input" id="edit-year" name="year" required aria-describedby="edit-year-error">
+              <option value="">Choose…</option>
+              <option>1st year</option>
+              <option>2nd year</option>
+              <option>3rd year</option>
+              <option>4th year</option>
+              <option>Master's</option>
+            </select>
+            <i class="icon-chevron-down" aria-hidden="true"></i>
+          </div>
+          <p class="msg msg-error" id="edit-year-error" role="alert" hidden><i class="icon-circle-alert" aria-hidden="true"></i><span></span></p>
+        </div>
+      </div>
+
+      <div class="profile-form-actions">
+        <button class="btn btn-s edit-cancel" type="button">Cancel</button>
+        <button class="btn btn-p" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast-region" role="status"></div>
 
   <template id="activity-row">
@@ -229,6 +297,7 @@
 
   <script src="../assets/js/utils/format.js"></script>
   <script src="../assets/js/utils/storage.js"></script>
+  <script src="../assets/js/utils/validation.js"></script>
   <script src="../assets/js/utils/auth.js"></script>
   <script src="../assets/js/data/listings.js"></script>
   <script src="../assets/js/data/users.js"></script>
