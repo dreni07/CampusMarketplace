@@ -291,6 +291,73 @@
   background: var(--muted);
 }
 
+.profile-modal {
+  width: 540px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+}
+
+.profile-form-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-form-head h2 {
+  font-size: 24px;
+}
+
+.profile-form-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.profile-form-preview .avatar {
+  --avatarSize: 52px;
+  --avatarFont: 18px;
+  font-family: var(--fontDisplay);
+}
+
+.profile-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.select-wrap .input {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.select-wrap i {
+  position: absolute;
+  right: 16px;
+  color: var(--muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
 @media (max-width: 1180px) {
   .profile-panels {
     grid-template-columns: minmax(0, 1fr);
@@ -340,6 +407,18 @@
 
   .edit-profile {
     width: 100%;
+  }
+
+  .profile-form {
+    padding: 20px;
+  }
+
+  .profile-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-form-actions .btn {
+    flex: 1;
   }
 
   .figure {

@@ -16,15 +16,20 @@ const notifList = document.querySelector('.notif-list');
 const activityTemplate = document.querySelector('#activity-row');
 const markReadButton = document.querySelector('.notif-read');
 const logoutLink = document.querySelector('.side-logout');
-const userInitials = initialsOf(currentUser.name);
 const activity = loadUserData('activity');
 
-document.querySelectorAll('.side-user .avatar, .top-avatar .avatar').forEach((avatar) => {
-  avatar.textContent = userInitials;
-});
-document.querySelector('.side-user-info strong').textContent = currentUser.name;
-document.querySelector('.side-user-info span').textContent = currentUser.faculty || 'Student';
-document.querySelector('.top-avatar').setAttribute('aria-label', `${userInitials}, your profile`);
+const showUserInShell = () => {
+  const userInitials = initialsOf(currentUser.name);
+
+  document.querySelectorAll('.side-user .avatar, .top-avatar .avatar').forEach((avatar) => {
+    avatar.textContent = userInitials;
+  });
+  document.querySelector('.side-user-info strong').textContent = currentUser.name;
+  document.querySelector('.side-user-info span').textContent = currentUser.faculty || 'Student';
+  document.querySelector('.top-avatar').setAttribute('aria-label', `${userInitials}, your profile`);
+};
+
+showUserInShell();
 
 const waitingOffers = loadUserData('swapOffers').filter((offer) => offer.direction === 'received' && offer.status === 'Pending');
 

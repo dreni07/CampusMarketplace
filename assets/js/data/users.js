@@ -37,7 +37,7 @@ const REVIEWS = [
 ];
 
 // the demo account behind "Continue with Google", filled with sample data for the presentation
-saveAccount(DEMO_USER);
+if (!findAccountById(DEMO_USER.id)) saveAccount(DEMO_USER);
 seedStorage(userKey('myListings', DEMO_USER.id), MY_LISTINGS);
 seedStorage(userKey('swapOffers', DEMO_USER.id), SWAP_OFFERS);
 seedStorage(userKey('saved', DEMO_USER.id), [3, 6, 8, 15]);

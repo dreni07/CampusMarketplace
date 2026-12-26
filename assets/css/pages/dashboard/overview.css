@@ -200,11 +200,6 @@ a.row:hover {
   --iconBoxSize: 36px;
 }
 
-.row-thumb {
-  --iconBoxSize: 48px;
-  background: var(--photo);
-}
-
 .row-text {
   flex: 1;
   min-width: 0;
@@ -220,13 +215,6 @@ a.row:hover {
 .row-sub {
   font-size: 13px;
   color: var(--muted);
-}
-
-.row-price {
-  min-width: 52px;
-  font-family: var(--fontDisplay);
-  font-size: 17px;
-  text-align: right;
 }
 
 @media (max-width: 1180px) {
@@ -269,10 +257,6 @@ a.row:hover {
 
   .picked-grid .listing-media {
     aspect-ratio: 16 / 10;
-  }
-
-  .row-price {
-    display: none;
   }
 
   .welcome-actions,

@@ -1,7 +1,6 @@
 const marketListings = loadFromStorage('listings').filter((item) => !item.sold);
 
 const searchInput = document.querySelector('#market-search');
-const topSearchInput = document.querySelector('#top-search');
 const sortButtons = document.querySelectorAll('.sort-btn');
 const categoryButtons = document.querySelectorAll('.category-chips .chip');
 const priceButtons = document.querySelectorAll('.price-chips .chip');
@@ -11,16 +10,15 @@ const marketGrid = document.querySelector('.market-grid');
 const marketTemplate = document.querySelector('#market-card');
 const emptyState = document.querySelector('.empty-state');
 
-const searchFromTopBar = new URLSearchParams(window.location.search).get('q');
+const searchFromUrl = new URLSearchParams(window.location.search).get('q');
 
-let searchText = searchFromTopBar || '';
+let searchText = searchFromUrl || '';
 let chosenSort = 'newest';
 let chosenCategory = 'All';
 let chosenMax = 0;
 let swapsOnly = false;
 
 searchInput.value = searchText;
-topSearchInput.value = searchText;
 
 const matchesSearch = (item) => {
   const text = searchText.trim().toLowerCase();
@@ -110,7 +108,6 @@ document.querySelector('.clear-filters').addEventListener('click', () => {
   swapsOnly = false;
 
   searchInput.value = '';
-  topSearchInput.value = '';
   history.replaceState(null, '', window.location.pathname);
   swapSwitch.setAttribute('aria-checked', 'false');
   pressButton(categoryButtons, categoryButtons[0]);

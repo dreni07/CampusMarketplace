@@ -96,8 +96,42 @@
   box-shadow: 0 0 0 4px var(--ring);
 }
 
+.photo-grid input:disabled + .photo-add {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .photo-slot {
+  position: relative;
   background: var(--alt);
+}
+
+.photo-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadowFav);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.photo-remove:hover {
+  background: var(--accentText);
+  color: var(--white);
+}
+
+.photo-remove[hidden] {
+  display: none;
 }
 
 .photo-slot img {
@@ -314,6 +348,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .photo-add,
+  .photo-remove,
   .segment {
     transition: none;
   }

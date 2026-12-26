@@ -109,7 +109,7 @@ $form.on('submit', (event) => {
   }, 1200);
 });
 
-$googleButton.on('click', () => logIn(DEMO_USER));
+$googleButton.on('click', () => logIn(findAccountById(DEMO_USER.id)));
 
 $('#copyright-year').text(new Date().getFullYear());
 
