@@ -36,7 +36,7 @@ jobs:
       - name: Put the site together
         run: |
           mkdir _site
-          cp -r *.html assets dashboard _site/
+          cp -r *.html assets dashboard presentation _site/
           cp -r React/dist _site/react
 
       - uses: actions/upload-pages-artifact@v5
