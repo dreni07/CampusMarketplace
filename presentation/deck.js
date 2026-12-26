@@ -139,6 +139,36 @@ const showProof = (slide) => {
 emailInput.addEventListener('input', () => { clearTimeout(typingTimer); checkEmail(); });
 document.querySelector('.try').addEventListener('click', showMiniToast);
 
+// ---------- Lighthouse scores: phone, then desktop ----------
+const countTo = (el, end) => {
+  const from = Number(el.textContent);
+  const begin = performance.now();
+  el.dataset.goal = end;
+  const tick = (now) => {
+    if (el.dataset.goal !== String(end)) return;
+    const progress = Math.min(1, (now - begin) / 1300);
+    el.textContent = Math.round(from + (end - from) * (1 - (1 - progress) ** 3));
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  if (isPrint) el.textContent = end; else requestAnimationFrame(tick);
+};
+
+const showScores = (slide) => {
+  const { scores, speed } = step === 0 ? window.SCORES.mobile : window.SCORES.desktop;
+  slide.querySelectorAll('.arc').forEach((arc, i) => { arc.style.strokeDashoffset = 100 - scores[i]; });
+  slide.querySelectorAll('.ring b').forEach((b, i) => countTo(b, scores[i]));
+  slide.querySelectorAll('.speed b').forEach((b, i) => { b.textContent = speed[i]; });
+  slide.querySelectorAll('.switch button').forEach((button, i) => { button.classList.toggle('on', i === step); button.setAttribute('aria-pressed', i === step); });
+};
+
+const emptyScores = (slide) => {
+  slide.querySelectorAll('.arc').forEach((arc) => { arc.style.strokeDashoffset = 100; });
+  slide.querySelectorAll('.ring b').forEach((b) => { b.dataset.goal = ''; b.textContent = 0; });
+};
+
+document.querySelector('.measured').textContent = `Live home page, middle result of 3 runs, ${new Date(window.SCORES.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+document.querySelectorAll('.switch button').forEach((button, i) => button.addEventListener('click', () => { step = i; showStep(); }));
+
 // ---------- moving through the slides ----------
 const showStep = () => {
   const slide = slides[current];
@@ -148,6 +178,7 @@ const showStep = () => {
   clearTimeout(typingTimer);
   if (slide.matches('.journey')) placeTicket(slide, step);
   if (slide.matches('.proofs')) showProof(slide);
+  if (slide.matches('.scores')) showScores(slide);
   slide.querySelectorAll('.steps li').forEach((li, i) => { li.classList.toggle('now', i === step); li.classList.toggle('past', i < step); });
 };
 
@@ -157,6 +188,8 @@ const show = (index, atEnd = false) => {
   step = atEnd ? lastStep(slide) : 0;
   slides.forEach((el) => { el.classList.toggle('on', el === slide); el.inert = el !== slide; });
   slide.scrollTop = 0;
+  // back to zero first, so the rings fill up every time the slide opens
+  if (slide.matches('.scores')) { emptyScores(slide); slide.getBoundingClientRect(); }
   showStep();
 
   slide.querySelectorAll('[data-end]').forEach(countUp);
@@ -296,7 +329,7 @@ if (isPrint) {
   journey.before(opened);
   slides.splice(slides.indexOf(journey), 0, opened);
   // each proof gets its own page too
-  document.querySelectorAll('.proofs').forEach((slide) => {
+  document.querySelectorAll('.proofs, .scores').forEach((slide) => {
     const copies = Array.from({ length: lastStep(slide) }, (_, i) => { const copy = slide.cloneNode(true); copy.dataset.copy = i; return copy; });
     slide.before(...copies);
     slides.splice(slides.indexOf(slide), 0, ...copies);

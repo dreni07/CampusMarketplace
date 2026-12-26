@@ -137,7 +137,7 @@ if (nothingToOffer) {
     <ul class="proof">
       <li><b>1 main + 4 functional pages</b><span>we have 12 pages</span></li>
       <li><b>Semantic tags</b><span>header, nav, main, section, article, footer</span></li>
-      <li><b>Forms</b><span>Register, Log in, Post an item, search, swap offer</span></li>
+      <li><b>Forms</b><span>Register, Log in, Post an item, Edit profile, swap offer</span></li>
       <li><b>Tables, lists, images</b><span>the details table in listing.html</span></li>
       <li><b>SEO</b><span>title and meta description on every page</span></li>
       <li><b>Accessibility</b><span>a label for every field, alt text, keyboard use</span></li>
@@ -187,7 +187,7 @@ if (nothingToOffer) {
       <li><b>reduce</b><span>“Earned this semester” on Overview</span></li>
       <li><b>setTimeout, callbacks</b><span>toasts, loading states, events</span></li>
       <li><b>Dates and strings</b><span>“2h ago”, prices, initials</span></li>
-      <li><b>Form validation</b><span>validation.js, used by 3 forms</span></li>
+      <li><b>Form validation</b><span>validation.js, used by 4 forms</span></li>
       <li><b>jQuery</b><span>Log in, Swaps tabs, mobile menu, back to top</span></li>
     </ul>
     <div class="screens">
@@ -235,6 +235,20 @@ toastTimer = setTimeout(() =&gt;
     <div class="in"><b data-test="problems">0</b><span>script errors, broken images or sideways scrolling</span></div>
     <div class="in"><b><span data-test="passed">21</span><small>/<span data-test="flows">21</span></small></b><span>full user flows passed, one with only the keyboard</span></div>
   </div>
+</section>
+
+<section class="slide scores" data-part="Requirements">
+  <p class="eyebrow in">Quality · Google Lighthouse, the tool behind PageSpeed Insights</p>
+  <div class="scores-top"><h2 class="in">Scored by Google’s own tool.</h2><div class="switch in"><i></i><button type="button"><span class="icon-smartphone"></span>Phone</button><button type="button"><span class="icon-monitor"></span>Desktop</button></div></div>
+  <div class="rings"><div class="ring in"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle class="arc" cx="60" cy="60" r="53" pathLength="100"/></svg><b>0</b><span>Performance</span></div><div class="ring in"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle class="arc" cx="60" cy="60" r="53" pathLength="100"/></svg><b>0</b><span>Accessibility</span></div><div class="ring in"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle class="arc" cx="60" cy="60" r="53" pathLength="100"/></svg><b>0</b><span>Best practices</span></div><div class="ring in"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle class="arc" cx="60" cy="60" r="53" pathLength="100"/></svg><b>0</b><span>SEO</span></div></div>
+  <div class="scores-foot in">
+    <p class="speed"><b></b><span>until the main content shows</span></p>
+    <p class="speed"><b></b><span>blocked by scripts</span></p>
+    <p class="speed"><b></b><span>layout shift, 0 is best</span></p>
+    <a class="check-live" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fdreni07.github.io%2FCampusMarketplace%2F" target="_blank" rel="noopener"><img src="assets/qr-pagespeed.svg" alt="QR code that opens the PageSpeed test of our site"><span><b>Check it live</b>pagespeed.web.dev</span></a>
+  </div>
+  <p class="measured in"></p>
+  <span data-s="1" hidden></span>
 </section>
 
 <section class="slide checklist" data-part="Requirements">
@@ -363,6 +377,7 @@ button.setAttribute('aria-pressed',
 </div>
 <script src="assets/facts.js"></script>
 <script src="assets/tests.js"></script>
+<script src="assets/lighthouse.js"></script>
 <script src="../assets/js/utils/format.js"></script>
 <script src="../assets/js/utils/validation.js"></script>
 <script src="deck.js"></script>
