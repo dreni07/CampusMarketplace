@@ -105,7 +105,7 @@ if (nothingToOffer) {
   <p class="eyebrow in">From October to December</p>
   <h2 class="in">The work, in numbers.</h2>
   <div class="stats">
-    <div class="in"><b data-fact="merged">70</b><span>pull requests merged</span></div>
+    <div class="in"><b data-fact="merged">72</b><span>pull requests merged</span></div>
     <div class="in"><b><span data-fact="done">55</span><small>/<span data-fact="tasks">55</span></small></b><span>board tasks done, none left</span></div>
     <div class="in"><b data-fact="sentBack">6</b><span>pull requests sent back for changes</span></div>
     <div class="in"><b>1</b><span>protected main branch, with no direct pushes</span></div>
@@ -192,7 +192,7 @@ if (nothingToOffer) {
     </ul>
     <div class="screens">
       <div class="screen " data-only="0"><p class="file">dashboard/browse.js</p><pre>const results = marketListings
-  .filter(matchesSearch)
+  .filter((item) =&gt; matchesSearch(item, searchText))
   .filter((item) =&gt; chosenCategory === 'All'
     || item.cat === chosenCategory)
   .filter((item) =&gt; chosenMax === 0
@@ -269,8 +269,43 @@ toastTimer = setTimeout(() =&gt;
   <p class="huge">3</p><div><h2 class="in">How it works</h2><p class="lead in">From one click to saved data.</p></div>
 </section>
 
+<section class="slide files" data-part="How it works">
+  <p class="eyebrow in">File structure</p>
+  <h2 class="in">A place for every file.</h2>
+  <div class="files-grid">
+    <div class="explorer in"><p class="explorer-top"><i></i><i></i><i></i>CampusMarketplace</p><ul>
+      <li style="--d:0;--n:0"><i class="icon-folder-open"></i><b>assets</b></li>
+      <li style="--d:1;--n:1"><i class="icon-folder-open"></i><b>css</b></li>
+      <li style="--d:2;--n:2"><i class="icon-folder"></i><b>base</b><span>colors, fonts, reset</span></li>
+      <li style="--d:2;--n:3"><i class="icon-folder"></i><b>components</b><span>buttons, cards, forms</span></li>
+      <li style="--d:2;--n:4"><i class="icon-folder"></i><b>layout</b><span>page skeletons</span></li>
+      <li style="--d:2;--n:5"><i class="icon-folder"></i><b>utilities</b><span>animations, helpers</span></li>
+      <li style="--d:2;--n:6" class="hit"><i class="icon-folder-open"></i><b>pages</b><span>landing, dashboard</span><em data-ext="css">swaps.css</em></li>
+      <li style="--d:1;--n:7"><i class="icon-folder-open"></i><b>js</b></li>
+      <li style="--d:2;--n:8"><i class="icon-folder"></i><b>data</b><span>sample listings and users</span></li>
+      <li style="--d:2;--n:9"><i class="icon-folder"></i><b>utils</b><span>validation, storage, dates</span></li>
+      <li style="--d:2;--n:10"><i class="icon-folder"></i><b>components</b><span>popup, toast, card</span></li>
+      <li style="--d:2;--n:11" class="hit"><i class="icon-folder-open"></i><b>pages</b><span>landing, dashboard</span><em data-ext="js">swaps.js</em></li>
+      <li style="--d:1;--n:12"><i class="icon-folder"></i><b>images</b><span>photos and icons</span></li>
+      <li style="--d:0;--n:13" class="hit"><i class="icon-folder-open"></i><b>dashboard</b><span>7 pages, after log in</span><em data-ext="html">swaps.html</em></li>
+      <li style="--d:0;--n:14"><i class="icon-folder"></i><b>React</b><span>the React version</span></li>
+      <li style="--d:0;--n:15"><i class="icon-file-code"></i><b>index.html</b><span>and 4 more public pages</span></li>
+    </ul></div>
+    <div class="files-side in">
+      <div data-only="0"><ul class="proof">
+        <li><b>Sorted by job</b><span>style, behavior and images each have their own folder</span></li>
+        <li><b>Shared code lives apart</b><span>written once in components and utils</span></li>
+        <li><b>CSS and JS match</b><span>both keep their page files in the same folders</span></li>
+        <li><b>Agreed before the first line</b><span>five people, one structure</span></li>
+      </ul></div>
+      <div data-only="1"><h3>Pick a page, and you know its files.</h3><div class="picker"><button type="button" data-page="browse">Marketplace</button><button type="button" data-page="sell">Post an item</button><button type="button" data-page="swaps">Swaps</button><button type="button" data-page="my-listings">My listings</button><button type="button" data-page="saved">Saved</button><button type="button" data-page="profile">Profile</button></div><div class="found"><p style="--n:0"><i class="icon-file-text"></i><span>Content<small>dashboard/</small></span><b data-ext="html">swaps.html</b></p><p style="--n:1"><i class="icon-palette"></i><span>Style<small>css/pages/dashboard/</small></span><b data-ext="css">swaps.css</b></p><p style="--n:2"><i class="icon-braces"></i><span>Behavior<small>js/pages/dashboard/</small></span><b data-ext="js">swaps.js</b></p></div></div>
+    </div>
+  </div>
+  <span data-s="1" hidden></span>
+</section>
+
 <section class="slide" data-part="How it works">
-  <p class="eyebrow in">Structure</p>
+  <p class="eyebrow in">Shared code</p>
   <h2 class="in">Written once, used everywhere.</h2>
   <div class="layers">
     <div class="row in"><h3><i class="icon-palette"></i>CSS</h3><span>base<small>colors, fonts</small></span><em>→</em><span>components<small>buttons, cards, forms</small></span><em>→</em><span>layout<small>landing, dashboard</small></span><em>→</em><span class="hot">page<small>only what is special</small></span></div>

@@ -169,6 +169,21 @@ const emptyScores = (slide) => {
 document.querySelector('.measured').textContent = `Live home page, middle result of 3 runs, ${new Date(window.SCORES.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
 document.querySelectorAll('.switch button').forEach((button, i) => button.addEventListener('click', () => { step = i; showStep(); }));
 
+// ---------- file structure: pick a page, see its three files ----------
+const pageButtons = document.querySelectorAll('.picker button');
+
+const pickPage = (page) => {
+  pageButtons.forEach((button) => { button.classList.toggle('on', button.dataset.page === page); button.setAttribute('aria-pressed', button.dataset.page === page); });
+  document.querySelectorAll('.files [data-ext]').forEach((el) => {
+    el.textContent = `${page}.${el.dataset.ext}`;
+    el.classList.remove('swap');
+    el.getBoundingClientRect(); // so the animation starts again
+    el.classList.add('swap');
+  });
+};
+
+pageButtons.forEach((button) => button.addEventListener('click', () => pickPage(button.dataset.page)));
+
 // ---------- moving through the slides ----------
 const showStep = () => {
   const slide = slides[current];
@@ -189,6 +204,7 @@ const show = (index, atEnd = false) => {
   slides.forEach((el) => { el.classList.toggle('on', el === slide); el.inert = el !== slide; });
   slide.scrollTop = 0;
   // back to zero first, so the rings fill up every time the slide opens
+  if (slide.matches('.files')) pickPage('swaps');
   if (slide.matches('.scores')) { emptyScores(slide); slide.getBoundingClientRect(); }
   showStep();
 
@@ -322,6 +338,7 @@ document.querySelectorAll('.stats b').forEach((b) => {
 });
 
 if (isPrint) {
+  pickPage('swaps');
   document.documentElement.classList.add('print');
   // on paper nothing moves, so the open ticket gets its own page
   const opened = journey.cloneNode(true);
@@ -329,7 +346,7 @@ if (isPrint) {
   journey.before(opened);
   slides.splice(slides.indexOf(journey), 0, opened);
   // each proof gets its own page too
-  document.querySelectorAll('.proofs, .scores').forEach((slide) => {
+  document.querySelectorAll('.proofs, .scores, .files').forEach((slide) => {
     const copies = Array.from({ length: lastStep(slide) }, (_, i) => { const copy = slide.cloneNode(true); copy.dataset.copy = i; return copy; });
     slide.before(...copies);
     slides.splice(slides.indexOf(slide), 0, ...copies);
