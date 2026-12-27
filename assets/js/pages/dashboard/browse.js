@@ -20,13 +20,6 @@ let swapsOnly = false;
 
 searchInput.value = searchText;
 
-const matchesSearch = (item) => {
-  const text = searchText.trim().toLowerCase();
-  return item.title.toLowerCase().includes(text)
-    || item.cat.toLowerCase().includes(text)
-    || item.seller.toLowerCase().includes(text);
-};
-
 const sortResults = (results) => {
   if (chosenSort === 'low') {
     results.sort((a, b) => a.price - b.price);
@@ -39,7 +32,7 @@ const sortResults = (results) => {
 
 const showResults = () => {
   const results = marketListings
-    .filter(matchesSearch)
+    .filter((item) => matchesSearch(item, searchText))
     .filter((item) => chosenCategory === 'All' || item.cat === chosenCategory)
     .filter((item) => chosenMax === 0 || item.price < chosenMax)
     .filter((item) => !swapsOnly || item.swap);

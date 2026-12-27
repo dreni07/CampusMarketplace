@@ -1,18 +1,3 @@
-const $heroSearch = $('.hero-search');
-const $heroInput = $('#hero-q');
-
-$heroSearch.on('submit', (event) => {
-  event.preventDefault();
-  const searchText = $heroInput.val().trim();
-
-  if (!searchText) {
-    $heroInput.trigger('focus');
-    return;
-  }
-
-  window.location.href = `dashboard/browse.html?q=${encodeURIComponent(searchText)}`;
-});
-
 const getSavedIds = () => (getCurrentUser() ? loadUserData('saved') : []);
 
 const toggleSaved = (id, heart) => {
@@ -55,16 +40,55 @@ const listingCard = (item) => {
   return card;
 };
 
-document.querySelector('.hero-search-mobile').addEventListener('click', () => {
-  window.location.href = 'dashboard/browse.html#market-search';
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    revealObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+const allListings = loadFromStorage('listings').sort((a, b) => b.posted - a.posted);
+const freshListings = allListings.slice(0, 8);
+const browseGrid = document.querySelector('.browse-grid');
+const browseResults = document.querySelector('.browse-results');
+const resultsText = document.querySelector('.browse-results-text');
+const $heroInput = $('#hero-q');
+
+const showListings = (items, isSearch) => {
+  browseGrid.replaceChildren(...items.map(listingCard));
+  browseGrid.classList.toggle('is-search', isSearch);
+  browseResults.hidden = !isSearch;
+  browseGrid.querySelectorAll('.reveal').forEach((card) => revealObserver.observe(card));
+};
+
+const resultsMessage = (count, searchText) => {
+  if (count === 0) return `No listings match "${searchText}". Try another word.`;
+  return `${count} ${count === 1 ? 'result' : 'results'} for "${searchText}"`;
+};
+
+$('.hero-search').on('submit', (event) => {
+  event.preventDefault();
+  const searchText = $heroInput.val().trim();
+
+  if (!searchText) {
+    $heroInput.trigger('focus');
+    return;
+  }
+
+  const results = allListings.filter((item) => matchesSearch(item, searchText));
+  showListings(results, true);
+  resultsText.textContent = resultsMessage(results.length, searchText);
+  document.querySelector('#browse').scrollIntoView();
+  resultsText.focus({ preventScroll: true });
 });
 
-const freshListings = loadFromStorage('listings')
-  .sort((a, b) => b.posted - a.posted)
-  .slice(0, 8);
+$('.browse-clear').on('click', () => {
+  showListings(freshListings, false);
+  $heroInput.val('').trigger('focus');
+});
 
-const browseGrid = document.querySelector('.browse-grid');
-freshListings.forEach((item) => browseGrid.append(listingCard(item)));
+showListings(freshListings, false);
 
 // ---------- CampusSwap in numbers ----------
 
@@ -119,14 +143,6 @@ if (tradeTotal !== 100) {
 }
 
 document.querySelector('#copyright-year').textContent = new Date().getFullYear();
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('is-visible');
-    revealObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
