@@ -145,3 +145,8 @@ $toTop.on('click', (event) => {
   event.preventDefault();
   $(window).scrollTop(0);
 });
+
+// the deck shows this page in a frame, where this link would open the deck inside itself
+if (window.self !== window.top) {
+  $('.hero-demo').remove();
+}
