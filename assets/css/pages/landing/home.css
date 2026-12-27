@@ -14,7 +14,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 28px;
   padding: 6px 14px 6px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -31,6 +30,54 @@
   border-radius: 50%;
   background: var(--accent);
   animation: badge-pulse 3.2s ease-in-out infinite;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.hero-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid transparent; /* same height as the badge next to it */
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--onDark);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-demo i {
+  font-size: 15px;
+}
+
+.hero-demo .icon-circle-play {
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+.hero-demo-arrow {
+  transition: transform 0.2s ease;
+}
+
+.hero-demo:hover {
+  background: var(--accentText);
+  transform: translateY(-1px);
+}
+
+.hero-demo:hover .icon-circle-play {
+  color: var(--onDark);
+}
+
+.hero-demo:hover .hero-demo-arrow {
+  transform: translateX(3px);
 }
 
 .hero-inner h1 {
@@ -181,7 +228,10 @@
   }
 
   .hero-chip,
-  .hero-chip:hover {
+  .hero-chip:hover,
+  .hero-demo,
+  .hero-demo:hover,
+  .hero-demo:hover .hero-demo-arrow {
     transition: none;
     transform: none;
   }
