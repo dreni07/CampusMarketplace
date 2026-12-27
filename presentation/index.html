@@ -192,7 +192,8 @@ if (nothingToOffer) {
     </ul>
     <div class="screens">
       <div class="screen " data-only="0"><p class="file">dashboard/browse.js</p><pre>const results = marketListings
-  .filter((item) =&gt; matchesSearch(item, searchText))
+  .filter((item) =&gt;
+    matchesSearch(item, searchText))
   .filter((item) =&gt; chosenCategory === 'All'
     || item.cat === chosenCategory)
   .filter((item) =&gt; chosenMax === 0
