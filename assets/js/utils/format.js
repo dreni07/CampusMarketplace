@@ -17,3 +17,10 @@ const timeAgo = (timestamp) => {
   const days = Math.floor(hours / 24);
   return days === 1 ? 'Yesterday' : `${days} days ago`;
 };
+
+const matchesSearch = (item, searchText) => {
+  const text = searchText.trim().toLowerCase();
+  return item.title.toLowerCase().includes(text)
+    || item.cat.toLowerCase().includes(text)
+    || item.seller.toLowerCase().includes(text);
+};

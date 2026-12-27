@@ -117,8 +117,7 @@
   color: var(--muted);
 }
 
-.hero-search i,
-.hero-search-mobile i {
+.hero-search i {
   font-size: 18px;
 }
 
@@ -135,11 +134,6 @@
   flex-shrink: 0;
   min-height: 44px;
   padding: 0 20px;
-}
-
-.hero-search-mobile {
-  width: min(100%, 280px);
-  margin: 28px auto 0;
 }
 
 .hero-chips-viewport {
@@ -196,6 +190,10 @@
   .hero-inner h1 {
     max-width: none;
     font-size: clamp(1.85rem, 9vw, 2.4rem);
+  }
+
+  .hero-search {
+    margin-top: 28px;
   }
 
   .hero-chips-viewport {
@@ -269,6 +267,37 @@
   opacity: 0.75;
 }
 
+.browse-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radiusCard);
+  background: var(--card);
+}
+
+.browse-results[hidden] {
+  display: none;
+}
+
+.browse-results-text {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.browse-results-text:focus {
+  outline: none; /* focus only moves here so screen readers read the result count */
+}
+
+.browse-clear {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
 .browse-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -324,7 +353,7 @@
     --revealDelay: 70ms;
   }
 
-  .browse-grid > :nth-child(n + 7) { /* the mobile design shows six cards */
+  .browse-grid:not(.is-search) > :nth-child(n + 7) { /* the mobile design shows six cards, search shows them all */
     display: none;
   }
 }

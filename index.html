@@ -88,7 +88,7 @@
         <p class="lead hero-lead hide-mobile">Textbooks, lecture notes, calculators, laptops, lamps and bikes — bought, sold and swapped between students. No shipping, no fees, just meet up on campus.</p>
         <p class="lead hero-lead show-mobile">Bought, sold and swapped between students. No shipping, no fees — just meet up on campus.</p>
 
-        <form class="hero-search hide-mobile" action="#browse" method="get" role="search">
+        <form class="hero-search" action="#browse" method="get" role="search">
           <label class="sr" for="hero-q">Search listings</label>
           <i class="icon-search hero-search-icon" aria-hidden="true"></i>
           <input id="hero-q" name="q" type="search" placeholder='Try "TI-84", "mini fridge" or "Calculus notes"' autocomplete="off">
@@ -97,11 +97,6 @@
             Search
           </button>
         </form>
-
-        <button class="btn btn-p hero-search-mobile show-mobile" type="button">
-          <i class="icon-search" aria-hidden="true"></i>
-          Search
-        </button>
 
         <div class="hero-chips-viewport">
           <div class="hero-chips-track">
@@ -137,6 +132,10 @@
           </div>
           <a class="btn btn-s hide-mobile" href="#browse">Start browsing</a>
           <a class="browse-all show-mobile" href="#browse">See all</a>
+        </div>
+        <div class="browse-results" hidden>
+          <p class="browse-results-text" tabindex="-1"></p>
+          <button class="btn btn-s browse-clear" type="button"><i class="icon-x" aria-hidden="true"></i>Clear search</button>
         </div>
         <div class="browse-grid"></div>
         <template id="listing-card">
