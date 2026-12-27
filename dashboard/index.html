@@ -230,6 +230,7 @@
           <fieldset class="offer-items">
             <legend class="offer-legend">Offer one of your items</legend>
             <div class="offer-list"></div>
+            <p class="offer-none" hidden>You have no unsold items to offer yet. Post an item first.</p>
           </fieldset>
 
           <div class="field">
@@ -265,6 +266,14 @@
         </div>
       </div>
     </article>
+  </template>
+
+  <template id="offer-option">
+    <label class="offer-option">
+      <input type="radio" name="my-item">
+      <span class="offer-option-title"></span>
+      <span class="offer-option-price"></span>
+    </label>
   </template>
 
   <template id="activity-row">
