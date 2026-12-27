@@ -105,7 +105,7 @@ if (nothingToOffer) {
   <p class="eyebrow in">From October to December</p>
   <h2 class="in">The work, in numbers.</h2>
   <div class="stats">
-    <div class="in"><b data-fact="merged">64</b><span>pull requests merged</span></div>
+    <div class="in"><b data-fact="merged">70</b><span>pull requests merged</span></div>
     <div class="in"><b><span data-fact="done">55</span><small>/<span data-fact="tasks">55</span></small></b><span>board tasks done, none left</span></div>
     <div class="in"><b data-fact="sentBack">6</b><span>pull requests sent back for changes</span></div>
     <div class="in"><b>1</b><span>protected main branch, with no direct pushes</span></div>
@@ -291,10 +291,12 @@ toastTimer = setTimeout(() =&gt;
   event.preventDefault();
   openModal(Number(card.dataset.listingId), card);
 });</pre><p class="why">One listener for the whole page. Any card with a listing id opens the popup.</p></div>
-    <div data-only="1"><p class="file">modal.js</p><pre>// filter() keeps only your items that aren't sold
-const myListings = loadUserData('myListings');
-const myItems = myListings.filter(
-  (item) =&gt; item.status !== 'Sold'
+    <div data-only="1"><p class="file">modal.js</p><pre>// filter() keeps your unsold items, map() draws them
+const myItems = loadUserData('myListings')
+  .filter((item) =&gt; item.status !== 'Sold');
+
+offerList.replaceChildren(
+  ...myItems.map(makeOfferOption)
 );</pre><p class="why">You can only offer things you still have.</p></div>
     <div data-only="2"><p class="file">modal.js</p><pre>const offer = {
   id: Date.now(),
@@ -306,9 +308,10 @@ const myItems = myListings.filter(
   status: 'Waiting',
   // and the icons, initials, date and note
 };</pre><p class="why">The offer is a plain object, with the same shape as the sample data.</p></div>
-    <div data-only="3"><p class="file">modal.js</p><pre>const offers = loadUserData('swapOffers');
-offers.unshift(offer);   // first in the list
-saveUserData('swapOffers', offers);</pre><p class="file">auth.js</p><pre>const userKey = (name, userId = getSession().userId) =&gt;
+    <div data-only="3"><p class="file">modal.js</p><pre>saveUserData('swapOffers', [
+  offer,   // first in the list
+  ...loadUserData('swapOffers')
+]);</pre><p class="file">auth.js</p><pre>const userKey = (name, userId = getSession().userId) =&gt;
   `${name}-${userId}`;   // swapOffers-1</pre><p class="why">It is saved in localStorage, under the id of the account.</p></div>
     <div data-only="4"><p class="file">modal.js</p><pre>saveToStorage('toastAfterLoad',
   `Swap offer sent to ${currentListing.seller}`);
