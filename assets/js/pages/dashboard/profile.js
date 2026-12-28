@@ -17,7 +17,8 @@ const reviewTemplate = document.querySelector('#review-row');
 const showProfileDetails = () => {
   document.querySelector('#profile-initials').textContent = initialsOf(currentUser.name);
   document.querySelector('#profile-name').textContent = currentUser.name;
-  document.querySelector('#profile-study').textContent = currentUser.faculty ? `${currentUser.faculty} · ${currentUser.year}` : 'Student';
+  document.querySelector('#profile-faculty').textContent = currentUser.faculty || 'Faculty not set';
+  document.querySelector('#profile-year').textContent = currentUser.year || 'Year of study not set';
   document.querySelector('#profile-email').textContent = currentUser.email;
 };
 

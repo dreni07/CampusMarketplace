@@ -51,14 +51,10 @@ const setLoading = (loading) => {
 
 const logIn = (account) => {
   startSession(account, $('#login-remember').prop('checked'));
-  $('.done-text').text(`Welcome back, ${account.name.split(' ')[0]}. Taking you to your dashboard…`);
+  $('.done-text').text(`Welcome back, ${account.name.split(' ')[0]}. Your listings, offers and saved items are ready.`);
   $loginView.prop('hidden', true);
   $doneView.prop('hidden', false);
   $('#done-title').trigger('focus');
-
-  setTimeout(() => {
-    window.location.href = 'dashboard/index.html';
-  }, 1500);
 };
 
 $('.input').on('input', () => {
