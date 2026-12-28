@@ -74,6 +74,12 @@
   color: var(--muted);
 }
 
+.profile-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .profile-email {
   overflow-wrap: anywhere;
 }
